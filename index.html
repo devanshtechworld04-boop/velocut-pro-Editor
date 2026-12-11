@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0D0D0F" />
+  <meta name="theme-color" content="#080B12" />
   <title>VeloCut Studio — Pro Video Editor</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,30 +21,31 @@
         <span class="brand-title">VeloCut Studio</span>
       </div>
       <div class="home-top-icons">
-        <button id="homeHelpBtn" class="circle-ghost-btn" title="How to Edit">?</button>
-        <button id="homeRatioQuickBtn" class="circle-ghost-btn" title="New Project">⚙</button>
+        <button type="button" id="homeHelpBtn" class="circle-ghost-btn" title="How to Edit">?</button>
+        <button type="button" id="homeRatioQuickBtn" class="circle-ghost-btn" title="New Project">⚙</button>
       </div>
     </header>
 
     <main class="home-body">
-      <button id="createNewBtn" class="create-hero-btn">
+      <button type="button" id="createNewBtn" class="create-hero-btn">
         <span class="create-plus-circle">＋</span>
-        <span class="create-hero-label">Create New</span>
+        <span class="create-hero-label">Create New Project</span>
+        <span class="create-hero-sub">Multi-Track • Chroma Key • 20 LUTs • 60FPS</span>
       </button>
 
       <!-- Native AdMob Card -->
       <div class="native-ad-box" id="homeNativeAd">
         <div class="native-ad-meta">
           <span class="ad-tag">AD</span>
-          <span>Sponsored • Creator Tools</span>
+          <span>Sponsored • Creator Studio</span>
         </div>
         <div class="native-ad-row">
-          <div class="native-ad-thumb">🎬</div>
+          <div class="native-ad-thumb">✨</div>
           <div class="native-ad-info">
-            <strong>20 Hollywood LUTs & 14 FX Ready</strong>
+            <strong>20 Color LUTs & 14 Live FX Ready</strong>
             <span>Watch short ads to unlock PRO effects per project.</span>
           </div>
-          <button class="native-ad-btn" onclick="AdManager.showInterstitial('Sponsored Tool')">Try</button>
+          <button type="button" id="nativeTryBtn" class="native-ad-btn">Try</button>
         </div>
       </div>
 
@@ -54,66 +55,66 @@
           <small id="savedCountText">0 Saved</small>
         </div>
         <div id="homeProjectsList" class="home-projects-list"></div>
-        <p id="homeEmptyState" class="empty-hint">Tap 'Create New' button to start creating!</p>
+        <p id="homeEmptyState" class="empty-hint">Tap 'Create New Project' button to start creating!</p>
       </div>
     </main>
 
     <nav class="home-bottom-nav">
-      <button class="hnav-btn active" data-tab="home"><span>🏠</span>Home</button>
-      <button class="hnav-btn" id="navQuickReels"><span>📱</span>9:16 Reels</button>
-      <button class="hnav-btn center-plus" id="navCreatePlus"><span>＋</span>Create</button>
-      <button class="hnav-btn" id="navQuickYT"><span>🎬</span>16:9 YT</button>
-      <button class="hnav-btn" id="navQuickAudio"><span>🎵</span>WAV Tool</button>
+      <button type="button" class="hnav-btn active" id="navHomeBtn"><span>🏠</span>Home</button>
+      <button type="button" class="hnav-btn" id="navQuickReels"><span>📱</span>9:16 Reels</button>
+      <button type="button" class="hnav-btn center-plus" id="navCreatePlus"><span>＋</span>Create</button>
+      <button type="button" class="hnav-btn" id="navQuickYT"><span>🎬</span>16:9 YT</button>
+      <button type="button" class="hnav-btn" id="navQuickAudio"><span>🎵</span>WAV Tool</button>
     </nav>
 
     <div class="admob-banner-bar">
       <span class="ad-tag">AD</span>
-      <span>AdMob Adaptive Banner (320x50) • Active</span>
+      <span>AdMob Adaptive Banner (320×50) • Active</span>
     </div>
   </div>
 
   <!-- ==================== STEP 2: NEW PROJECT SETUP ==================== -->
   <div id="screenProjectSetup" class="screen">
     <header class="step-topbar">
-      <button id="closeSetupBtn" class="text-icon-btn">✕</button>
+      <button type="button" id="closeSetupBtn" class="text-icon-btn">✕</button>
       <h2>New Project</h2>
-      <button id="quickImportTopBtn" class="outline-pill-btn">⬇ Import</button>
+      <button type="button" id="quickImportTopBtn" class="outline-pill-btn">⬇ Import</button>
     </header>
 
     <main class="setup-body">
       <div class="field-group">
         <label for="setupProjectName">Project name</label>
-        <input type="text" id="setupProjectName" class="dark-input" placeholder="Enter project name" value="My_Video_01" maxlength="28" />
+        <input type="text" id="setupProjectName" class="dark-input" placeholder="Enter project name" value="VeloCut_01" maxlength="28" />
       </div>
 
       <div class="field-group">
         <label>Aspect ratio</label>
         <div class="ratio-grid">
-          <button class="aspect-tile active" data-ratio="16:9">
+          <button type="button" class="aspect-tile active" data-ratio="16:9">
             <div class="ratio-box r-16-9">▶</div>
             <span>16:9</span>
           </button>
-          <button class="aspect-tile" data-ratio="9:16">
+          <button type="button" class="aspect-tile" data-ratio="9:16">
             <div class="ratio-box r-9-16">♪</div>
             <span>9:16</span>
           </button>
-          <button class="aspect-tile" data-ratio="1:1">
+          <button type="button" class="aspect-tile" data-ratio="1:1">
             <div class="ratio-box r-1-1">◎</div>
             <span>1:1</span>
           </button>
-          <button class="aspect-tile" data-ratio="4:3">
+          <button type="button" class="aspect-tile" data-ratio="4:3">
             <div class="ratio-box r-4-3">▷</div>
             <span>4:3</span>
           </button>
-          <button class="aspect-tile" data-ratio="3:4">
+          <button type="button" class="aspect-tile" data-ratio="3:4">
             <div class="ratio-box r-3-4">▷</div>
             <span>3:4</span>
           </button>
-          <button class="aspect-tile" data-ratio="4:5">
+          <button type="button" class="aspect-tile" data-ratio="4:5">
             <div class="ratio-box r-4-5">◎</div>
             <span>4:5</span>
           </button>
-          <button class="aspect-tile" data-ratio="2.35:1">
+          <button type="button" class="aspect-tile" data-ratio="2.35:1">
             <div class="ratio-box r-235">▷</div>
             <span>2.35:1</span>
           </button>
@@ -121,7 +122,7 @@
       </div>
 
       <div class="advanced-section">
-        <button id="toggleAdvancedBtn" class="advanced-toggle">Advanced ▾</button>
+        <button type="button" id="toggleAdvancedBtn" class="advanced-toggle">Advanced Options ▾</button>
         <div id="advancedPanel" class="advanced-panel hidden">
           <div class="adv-row">
             <span>Photo Clip Duration (sec)</span>
@@ -136,14 +137,14 @@
           </div>
           <div class="adv-row">
             <span>Solid Background Color</span>
-            <input type="color" id="setupBgColor" value="#000000" />
+            <input type="color" id="setupBgColor" value="#080B12" />
           </div>
         </div>
       </div>
     </main>
 
     <div class="setup-footer">
-      <button id="confirmCreateProjectBtn" class="red-pill-cta">Create</button>
+      <button type="button" id="confirmCreateProjectBtn" class="primary-pill-cta">Create Studio Project →</button>
     </div>
 
     <div class="admob-banner-bar">
@@ -156,47 +157,44 @@
   <div id="screenMediaPicker" class="screen">
     <header class="picker-topbar">
       <div class="picker-left">
-        <button id="closePickerBtn" class="text-icon-btn">←</button>
+        <button type="button" id="closePickerBtn" class="text-icon-btn">←</button>
         <h2>Media & Assets</h2>
       </div>
-      <button id="pickerDoneBtn" class="red-sm-btn">Done ✓</button>
+      <button type="button" id="pickerDoneBtn" class="emerald-sm-btn">Done ✓</button>
     </header>
 
     <div class="picker-workspace">
-      <!-- Left Category Rail -->
       <aside class="picker-sidebar">
-        <button class="picker-cat-btn active" data-cat="all"><span>🖼</span>All</button>
-        <button class="picker-cat-btn" data-cat="video"><span>🎞</span>Video</button>
-        <button class="picker-cat-btn" data-cat="image"><span>🌄</span>Image</button>
+        <button type="button" class="picker-cat-btn active" data-cat="all"><span>🖼</span>All</button>
+        <button type="button" class="picker-cat-btn" data-cat="video"><span>🎞</span>Video</button>
+        <button type="button" class="picker-cat-btn" data-cat="image"><span>🌄</span>Image</button>
       </aside>
 
-      <!-- Main Folder & Asset Grid -->
       <div class="picker-grid-area">
         <div class="folder-cards-row">
-          <label for="deviceMediaInput" class="folder-card highlight">
+          <button type="button" id="openGalleryBtn" class="folder-card highlight">
             <div class="folder-icon">📁</div>
             <strong>Phone Gallery</strong>
-            <span>Videos & Photos</span>
-          </label>
+            <span>Tap to Pick Videos / Photos</span>
+          </button>
           <input type="file" id="deviceMediaInput" accept="video/*,image/*" multiple hidden />
 
-          <div id="builtInAssetsBtn" class="folder-card">
+          <button type="button" id="builtInAssetsBtn" class="folder-card">
             <div class="folder-icon">🎨</div>
             <strong>Image Assets</strong>
-            <span>Colors & Backdrops</span>
-          </div>
+            <span>9 Built-in Backdrops</span>
+          </button>
         </div>
 
-        <h4 class="picker-subhead">Built-in Image Assets (Tap to Add to Timeline)</h4>
+        <h4 class="picker-subhead">Built-in Image Assets (Tap any card to add to timeline)</h4>
         <div id="builtInAssetsGrid" class="assets-thumb-grid"></div>
       </div>
     </div>
 
-    <!-- Bottom Timeline Preview Strip -->
     <div class="picker-timeline-dock">
       <div class="picker-tl-head">
-        <span class="red-time-pill" id="pickerTotalTime">00:00.0</span>
-        <span class="hint-sm">Tap clips below to remove</span>
+        <span class="blue-time-pill" id="pickerTotalTime">00:00.0</span>
+        <span class="hint-sm">Tap added clips below to remove</span>
       </div>
       <div id="pickerTimelineStrip" class="picker-clips-row">
         <span class="empty-tl-msg">Select videos/photos from Phone Gallery or tap any Asset above</span>
@@ -209,11 +207,11 @@
     <div class="editor-main-layout">
       <!-- Left Vertical Action Rail -->
       <aside class="editor-left-rail">
-        <button id="edBackBtn" class="rail-btn" title="Save & Exit">‹</button>
-        <button id="edUndoBtn" class="rail-btn" title="Undo">↩</button>
-        <button id="edRedoBtn" class="rail-btn" title="Redo">↪</button>
-        <button id="edCoverBtn" class="rail-btn" title="Save Cover PNG">⛶</button>
-        <button id="edSettingsBtn" class="rail-btn" title="Aspect Ratio & BG">⚙</button>
+        <button type="button" id="edBackBtn" class="rail-btn" title="Save & Exit">‹</button>
+        <button type="button" id="edUndoBtn" class="rail-btn" title="Undo">↩</button>
+        <button type="button" id="edRedoBtn" class="rail-btn" title="Redo">↪</button>
+        <button type="button" id="edCoverBtn" class="rail-btn" title="Save Cover PNG">⛶</button>
+        <button type="button" id="edSettingsBtn" class="rail-btn" title="Aspect Ratio & BG">⚙</button>
       </aside>
 
       <!-- Center Interactive Touch Canvas -->
@@ -221,7 +219,7 @@
         <div class="canvas-top-badges">
           <span id="edRatioPill" class="dark-badge">16:9</span>
           <span id="edTouchHintPill" class="dark-badge cyan">👆 Drag Text / Sticker / PiP with Finger</span>
-          <button id="edGridBtn" class="dark-badge">⊞</button>
+          <button type="button" id="edGridBtn" class="dark-badge">⊞</button>
         </div>
 
         <div id="editorCanvasBox" class="editor-canvas-box">
@@ -232,71 +230,71 @@
 
       <!-- Right Circular Media Wheel -->
       <aside class="editor-right-wheel-area">
-        <button id="edExportOpenBtn" class="export-circle-btn" title="Save and Share">↑</button>
+        <button type="button" id="edExportOpenBtn" class="export-circle-btn" title="Save and Share">↑</button>
 
         <!-- Primary Circular Wheel -->
         <div id="wheelMain" class="media-wheel">
-          <button id="wheelMediaBtn" class="wheel-item top"><span>📁</span><small>Media</small></button>
-          <button id="wheelLayerBtn" class="wheel-item left"><span>📚</span><small>Layer</small></button>
-          <button id="wheelAudioBtn" class="wheel-item right"><span>🎵</span><small>Audio</small></button>
-          <button id="wheelRecBtn" class="wheel-item bottom"><span>🎙</span><small>REC</small></button>
-          <button id="wheelFxBtn" class="wheel-center-btn"><span>✨</span><small>FX/LUT</small></button>
+          <button type="button" id="wheelMediaBtn" class="wheel-item top"><span>📁</span><small>Media</small></button>
+          <button type="button" id="wheelLayerBtn" class="wheel-item left"><span>📚</span><small>Layer</small></button>
+          <button type="button" id="wheelAudioBtn" class="wheel-item right"><span>🎵</span><small>Audio</small></button>
+          <button type="button" id="wheelRecBtn" class="wheel-item bottom"><span>🎙</span><small>REC</small></button>
+          <button type="button" id="wheelFxBtn" class="wheel-center-btn"><span>✨</span><small>FX/LUT</small></button>
         </div>
 
         <!-- Layer Sub-Wheel -->
         <div id="wheelLayer" class="media-wheel light hidden">
-          <button id="layerMediaBtn" class="wheel-item top"><span>🖼</span><small>PiP</small></button>
+          <button type="button" id="layerMediaBtn" class="wheel-item top"><span>🖼</span><small>PiP</small></button>
           <input type="file" id="pipOverlayInput" accept="video/*,image/*" hidden />
-          <button id="layerEffectBtn" class="wheel-item right"><span>⚡</span><small>Effect</small></button>
-          <button id="layerStickerBtn" class="wheel-item bottom-right"><span>😎</span><small>Sticker</small></button>
-          <button id="layerDrawBtn" class="wheel-item bottom"><span>✏️</span><small>Draw</small></button>
-          <button id="layerTextBtn" class="wheel-item left"><span>𝐓</span><small>Text</small></button>
-          <button id="layerBackBtn" class="wheel-center-btn dark"><span>↺</span></button>
+          <button type="button" id="layerEffectBtn" class="wheel-item right"><span>⚡</span><small>Effect</small></button>
+          <button type="button" id="layerStickerBtn" class="wheel-item bottom-right"><span>😎</span><small>Sticker</small></button>
+          <button type="button" id="layerDrawBtn" class="wheel-item bottom"><span>✏️</span><small>Draw</small></button>
+          <button type="button" id="layerTextBtn" class="wheel-item left"><span>𝐓</span><small>Text</small></button>
+          <button type="button" id="layerBackBtn" class="wheel-center-btn dark"><span>↺</span></button>
         </div>
 
-        <button id="edPlayPauseBtn" class="play-circle-fab" title="Play / Pause">▶</button>
+        <button type="button" id="edPlayPauseBtn" class="play-circle-fab" title="Play / Pause">▶</button>
       </aside>
     </div>
 
     <!-- Bottom Multi-Track Timeline -->
     <section class="editor-timeline-footer">
       <div class="timeline-ruler-bar">
-        <span id="edCurrentTime" class="red-time-pill">00:00.0</span>
+        <span id="edCurrentTime" class="blue-time-pill">00:00.0</span>
         <input type="range" id="edScrubber" class="timeline-scrubber" min="0" max="100" step="0.1" value="0" />
         <span id="edTotalTime" class="dark-time-pill">00:00.0</span>
       </div>
 
       <div class="timeline-tracks-scroll">
         <div class="main-track-row">
-          <button id="tlThumbnailCard" class="tl-thumb-btn">
+          <button type="button" id="tlThumbnailCard" class="tl-thumb-btn">
             <span>✎</span>
-            <small>Thumbnail</small>
+            <small>Cover</small>
           </button>
           <div id="edMainClipsRow" class="ed-clips-row"></div>
         </div>
         <div id="edOverlaySummaryBar" class="ed-overlay-summary">
-          Tap any clip to Trim/Split/Speed • Tap Text or PiP on screen to drag with finger
+          Tap a clip to Trim/Split/Speed • Drag Text, Sticker or PiP on screen with finger
         </div>
       </div>
     </section>
 
-    <!-- CLEAN CONTEXTUAL BOTTOM SHEET (Opens Only When a Tool is Tapped) -->
+    <!-- CLEAN CONTEXTUAL BOTTOM SHEET -->
     <div id="editorToolSheet" class="tool-sheet hidden">
       <div class="sheet-header">
         <h3 id="sheetTitle">Tool Options</h3>
-        <button id="closeToolSheetBtn" class="sheet-done-btn">Done ✓</button>
+        <button type="button" id="closeToolSheetBtn" class="sheet-done-btn">Done ✓</button>
       </div>
 
       <div class="sheet-body">
-        <!-- SHEET 1: CLIP EDIT (TRIM, SPLIT, SPEED, ROTATE, PAN-ZOOM, CINEMA BARS) -->
+        <!-- SHEET 1: CLIP EDIT -->
         <div id="sheet-clip" class="sheet-pane hidden">
           <div class="btn-row-wrap">
-            <button id="clipSplitBtn" class="chip-btn">✂ Split at Playhead</button>
-            <button id="clipCloneBtn" class="chip-btn">⧉ Duplicate</button>
-            <button id="clipDeleteBtn" class="chip-btn danger">🗑 Delete Clip</button>
-            <button id="clipRotateBtn" class="chip-btn">⟳ Rotate 90°</button>
-            <button id="clipFlipHBtn" class="chip-btn">⇄ Flip H</button>
-            <button id="clipFlipVBtn" class="chip-btn">⇅ Flip V</button>
+            <button type="button" id="clipSplitBtn" class="chip-btn">✂ Split</button>
+            <button type="button" id="clipCloneBtn" class="chip-btn">⧉ Duplicate</button>
+            <button type="button" id="clipDeleteBtn" class="chip-btn danger">🗑 Delete</button>
+            <button type="button" id="clipRotateBtn" class="chip-btn">⟳ 90°</button>
+            <button type="button" id="clipFlipHBtn" class="chip-btn">⇄ Flip H</button>
+            <button type="button" id="clipFlipVBtn" class="chip-btn">⇅ Flip V</button>
           </div>
           <div class="two-col-grid">
             <div class="slider-box"><label>Trim Start: <b id="lblTrimStart">0.0s</b></label><input type="range" id="rngTrimStart" min="0" max="10" step="0.1" value="0" /></div>
@@ -315,8 +313,8 @@
                 <option value="4">4.0x</option>
               </select>
             </label>
-            <button id="btnCinemaBars" class="chip-btn">🎬 Cinema 2.35:1 Bars 👑</button>
-            <button id="btnVideoFade" class="chip-btn">🌑 Smooth Fade In/Out 👑</button>
+            <button type="button" id="btnCinemaBars" class="chip-btn">🎬 Cinema 2.35:1 👑</button>
+            <button type="button" id="btnVideoFade" class="chip-btn">🌑 Fade In/Out 👑</button>
           </div>
         </div>
 
@@ -324,7 +322,7 @@
         <div id="sheet-text" class="sheet-pane hidden">
           <div class="input-action-row">
             <input type="text" id="inpCaptionText" class="dark-input" placeholder="Type text (drag on screen with finger)..." maxlength="60" />
-            <button id="btnAddCaption" class="red-sm-btn">＋ Add</button>
+            <button type="button" id="btnAddCaption" class="emerald-sm-btn">＋ Add</button>
           </div>
           <div class="btn-row-wrap">
             <select id="selCaptionStyle" class="dark-select">
@@ -334,8 +332,8 @@
               <option value="outline">Clean Outline 👑</option>
             </select>
             <label class="color-btn">Text <input type="color" id="colCaptionText" value="#FFFFFF" /></label>
-            <label class="color-btn">Bg <input type="color" id="colCaptionBg" value="#E11D48" /></label>
-            <label for="inpSrtFile" class="chip-btn">📄 .SRT</label>
+            <label class="color-btn">Bg <input type="color" id="colCaptionBg" value="#2563EB" /></label>
+            <button type="button" id="btnPickSrt" class="chip-btn">📄 .SRT</button>
             <input type="file" id="inpSrtFile" accept=".srt,text/plain" hidden />
           </div>
           <div class="two-col-grid">
@@ -343,10 +341,10 @@
             <div class="slider-box"><label>Hide At: <b id="lblCapEnd">10.0s</b></label><input type="range" id="rngCapEnd" min="0.5" max="120" step="0.5" value="10" /></div>
           </div>
           <div class="btn-row-wrap">
-            <label for="inpBrandLogo" class="chip-btn">🖼 Add Brand Logo 👑</label>
+            <button type="button" id="btnPickLogo" class="chip-btn">🖼 Brand Logo 👑</button>
             <input type="file" id="inpBrandLogo" accept="image/*" hidden />
-            <button id="btnRemoveWatermark" class="gold-chip-btn">🚫 Remove Watermark 👑</button>
-            <button id="btnDeleteSelectedOverlay" class="chip-btn danger">🗑 Delete Selected</button>
+            <button type="button" id="btnRemoveWatermark" class="gold-chip-btn">🚫 Remove Watermark 👑</button>
+            <button type="button" id="btnDeleteSelectedOverlay" class="chip-btn danger">🗑 Delete Selected</button>
           </div>
         </div>
 
@@ -361,7 +359,7 @@
               <option value="overlay">Blend: Overlay 👑</option>
               <option value="lighten">Blend: Lighten 👑</option>
             </select>
-            <button id="btnToggleChroma" class="gold-chip-btn">🟩 Chroma Key (Green Screen) 👑</button>
+            <button type="button" id="btnToggleChroma" class="gold-chip-btn">🟩 Chroma Key (Green Screen) 👑</button>
             <label class="color-btn">Key <input type="color" id="colChromaKey" value="#00FF00" /></label>
           </div>
           <div class="two-col-grid">
@@ -370,7 +368,7 @@
             <div class="slider-box"><label>Chroma Similarity</label><input type="range" id="rngChromaSim" min="15" max="180" value="75" /></div>
             <div class="slider-box"><label>Edge Smoothness</label><input type="range" id="rngChromaSmooth" min="5" max="80" value="25" /></div>
           </div>
-          <button id="btnRemovePip" class="chip-btn danger">Remove PiP Layer</button>
+          <button type="button" id="btnRemovePip" class="chip-btn danger">Remove PiP Layer</button>
         </div>
 
         <!-- SHEET 4: 20 COLOR LUTs, 14 SCREEN FX & 14 TRANSITIONS -->
@@ -392,32 +390,32 @@
           </div>
         </div>
 
-        <!-- SHEET 5: STICKERS (DRAGGABLE WITH FINGER) -->
+        <!-- SHEET 5: STICKERS -->
         <div id="sheet-stickers" class="sheet-pane hidden">
-          <p class="sheet-hint">Tap a sticker to place on video, then drag it anywhere with your finger.</p>
+          <p class="sheet-hint">Tap a sticker to add, then drag it anywhere on screen with your finger.</p>
           <div class="h-scroll-row">
-            <button class="sticker-tile" data-sticker="🔥" data-free="true">🔥<small>Free</small></button>
-            <button class="sticker-tile" data-sticker="👑">👑<small>Ad</small></button>
-            <button class="sticker-tile" data-sticker="⚡">⚡<small>Ad</small></button>
-            <button class="sticker-tile" data-sticker="💯">💯<small>Ad</small></button>
-            <button class="sticker-tile" data-sticker="🎬">🎬<small>Ad</small></button>
-            <button class="sticker-tile" data-sticker="🔔">🔔<small>Ad</small></button>
-            <button class="sticker-tile" data-sticker="🚀">🚀<small>Ad</small></button>
-            <button class="sticker-tile" data-sticker="❤️">❤️<small>Ad</small></button>
+            <button type="button" class="sticker-tile" data-sticker="🔥" data-free="true">🔥<small>Free</small></button>
+            <button type="button" class="sticker-tile" data-sticker="👑">👑<small>Ad</small></button>
+            <button type="button" class="sticker-tile" data-sticker="⚡">⚡<small>Ad</small></button>
+            <button type="button" class="sticker-tile" data-sticker="💯">💯<small>Ad</small></button>
+            <button type="button" class="sticker-tile" data-sticker="🎬">🎬<small>Ad</small></button>
+            <button type="button" class="sticker-tile" data-sticker="🔔">🔔<small>Ad</small></button>
+            <button type="button" class="sticker-tile" data-sticker="🚀">🚀<small>Ad</small></button>
+            <button type="button" class="sticker-tile" data-sticker="❤️">❤️<small>Ad</small></button>
           </div>
           <div class="two-col-grid">
             <div class="slider-box"><label>Selected Item Size</label><input type="range" id="rngSelectedSize" min="0.4" max="2.5" step="0.1" value="1" /></div>
-            <button id="btnClearStickers" class="chip-btn danger">Clear All Stickers</button>
+            <button type="button" id="btnClearStickers" class="chip-btn danger">Clear All Stickers</button>
           </div>
         </div>
 
         <!-- SHEET 6: HANDWRITING BRUSH -->
         <div id="sheet-draw" class="sheet-pane hidden">
           <div class="btn-row-wrap">
-            <button id="btnToggleBrush" class="gold-chip-btn">✏️ Activate Finger Brush 👑</button>
-            <label class="color-btn">Color <input type="color" id="colBrush" value="#FF2E4C" /></label>
-            <button id="btnUndoBrush" class="chip-btn">↩ Undo Stroke</button>
-            <button id="btnClearBrush" class="chip-btn danger">Clear</button>
+            <button type="button" id="btnToggleBrush" class="gold-chip-btn">✏️ Activate Finger Brush 👑</button>
+            <label class="color-btn">Color <input type="color" id="colBrush" value="#06B6D4" /></label>
+            <button type="button" id="btnUndoBrush" class="chip-btn">↩ Undo Stroke</button>
+            <button type="button" id="btnClearBrush" class="chip-btn danger">Clear</button>
           </div>
           <div class="slider-box"><label>Brush Thickness</label><input type="range" id="rngBrushSize" min="3" max="24" value="7" /></div>
         </div>
@@ -425,10 +423,10 @@
         <!-- SHEET 7: AUDIO, VOICE CHANGER & BEAT VISUALIZER -->
         <div id="sheet-audio" class="sheet-pane hidden">
           <div class="btn-row-wrap">
-            <label for="inpBgmAudio" class="red-sm-btn">🎵 Import BGM</label>
+            <button type="button" id="btnPickBgm" class="emerald-sm-btn">🎵 Import BGM</button>
             <input type="file" id="inpBgmAudio" accept="audio/*" hidden />
-            <button id="btnExtractWav" class="chip-btn">⬇ Video to WAV</button>
-            <button id="btnBeatSync" class="chip-btn">⚡ Beat-Sync Zoom 👑</button>
+            <button type="button" id="btnExtractWav" class="chip-btn">⬇ Video to WAV</button>
+            <button type="button" id="btnBeatSync" class="chip-btn">⚡ Beat-Sync Zoom 👑</button>
           </div>
           <div class="btn-row-wrap">
             <select id="selVoiceFx" class="dark-select">
@@ -454,18 +452,18 @@
         <!-- SHEET 8: PROJECT RATIO & BACKGROUND SETTINGS -->
         <div id="sheet-canvas" class="sheet-pane hidden">
           <div class="h-scroll-row">
-            <button class="ed-ratio-btn" data-ratio="16:9">16:9</button>
-            <button class="ed-ratio-btn" data-ratio="9:16">9:16</button>
-            <button class="ed-ratio-btn" data-ratio="1:1">1:1</button>
-            <button class="ed-ratio-btn" data-ratio="4:3">4:3</button>
-            <button class="ed-ratio-btn" data-ratio="3:4">3:4</button>
-            <button class="ed-ratio-btn" data-ratio="4:5">4:5</button>
-            <button class="ed-ratio-btn" data-ratio="2.35:1">2.35:1</button>
+            <button type="button" class="ed-ratio-btn" data-ratio="16:9">16:9</button>
+            <button type="button" class="ed-ratio-btn" data-ratio="9:16">9:16</button>
+            <button type="button" class="ed-ratio-btn" data-ratio="1:1">1:1</button>
+            <button type="button" class="ed-ratio-btn" data-ratio="4:3">4:3</button>
+            <button type="button" class="ed-ratio-btn" data-ratio="3:4">3:4</button>
+            <button type="button" class="ed-ratio-btn" data-ratio="4:5">4:5</button>
+            <button type="button" class="ed-ratio-btn" data-ratio="2.35:1">2.35:1</button>
           </div>
           <div class="btn-row-wrap">
-            <button class="ed-bg-btn active" data-bg="blur">🌫 Blur BG</button>
-            <button class="ed-bg-btn" data-bg="solid">🎨 Solid BG</button>
-            <label class="color-btn">BG Color <input type="color" id="colEdBg" value="#000000" /></label>
+            <button type="button" class="ed-bg-btn active" data-bg="blur">🌫 Blur BG</button>
+            <button type="button" class="ed-bg-btn" data-bg="solid">🎨 Solid BG</button>
+            <label class="color-btn">BG Color <input type="color" id="colEdBg" value="#080B12" /></label>
           </div>
           <div class="slider-box"><label>Base Video Zoom</label><input type="range" id="rngEdZoom" min="0.5" max="2.2" step="0.05" value="1" /></div>
         </div>
@@ -481,7 +479,7 @@
   <!-- ==================== STEP 5: SAVE AND SHARE (EXPORT SCREEN) ==================== -->
   <div id="screenExport" class="screen">
     <header class="step-topbar">
-      <button id="closeExportBtn" class="text-icon-btn">✕</button>
+      <button type="button" id="closeExportBtn" class="text-icon-btn">✕</button>
       <h2>Save and Share</h2>
       <span class="badge-free">HD Ready</span>
     </header>
@@ -496,17 +494,17 @@
         <div class="wheel-col">
           <h4>Resolution</h4>
           <div id="expResList" class="wheel-options">
-            <button class="wheel-opt" data-res="1080">FHD 1080p 👑</button>
-            <button class="wheel-opt active" data-res="720">HD 720p (Free)</button>
-            <button class="wheel-opt" data-res="480">SD 480p (Free)</button>
+            <button type="button" class="wheel-opt" data-res="1080">FHD 1080p 👑</button>
+            <button type="button" class="wheel-opt active" data-res="720">HD 720p (Free)</button>
+            <button type="button" class="wheel-opt" data-res="480">SD 480p (Free)</button>
           </div>
         </div>
         <div class="wheel-col">
           <h4>Frame Rate</h4>
           <div id="expFpsList" class="wheel-options">
-            <button class="wheel-opt" data-fps="60">60 FPS 👑</button>
-            <button class="wheel-opt active" data-fps="30">30 FPS (Free)</button>
-            <button class="wheel-opt" data-fps="24">24 FPS (Free)</button>
+            <button type="button" class="wheel-opt" data-fps="60">60 FPS 👑</button>
+            <button type="button" class="wheel-opt active" data-fps="30">30 FPS (Free)</button>
+            <button type="button" class="wheel-opt" data-fps="24">24 FPS (Free)</button>
           </div>
         </div>
       </div>
@@ -523,7 +521,7 @@
 
       <div class="wm-export-row">
         <span id="expWatermarkStatus">Watermark: Included (Free)</span>
-        <button id="expUnlockWmBtn" class="gold-chip-btn">🚫 Remove via Ad 👑</button>
+        <button type="button" id="expUnlockWmBtn" class="gold-chip-btn">🚫 Remove via Ad 👑</button>
       </div>
 
       <div id="expProgressWrap" class="exp-progress-wrap hidden">
@@ -531,7 +529,7 @@
         <p id="expProgressLabel">Rendering Video: 0%</p>
       </div>
 
-      <button id="startSaveVideoBtn" class="save-video-outline-btn">Save as Video</button>
+      <button type="button" id="startSaveVideoBtn" class="save-video-primary-btn">Save as Video</button>
     </main>
 
     <div class="admob-banner-bar">
@@ -546,7 +544,7 @@
       <div class="modal-emoji">📡</div>
       <h3>Internet & Ads Required</h3>
       <p>VeloCut Studio is 100% free via AdMob ads. Please enable Mobile Data or Wi-Fi and disable ad blockers to continue.</p>
-      <button id="retryOnlineBtn" class="red-pill-cta">Check Connection & Retry</button>
+      <button type="button" id="retryOnlineBtn" class="primary-pill-cta">Check Connection & Retry</button>
     </div>
   </div>
 
@@ -560,7 +558,7 @@
       <div class="modal-emoji">💎</div>
       <h3 id="adModalTitle">Sponsor Video</h3>
       <p id="adModalDesc">Watch this short ad to unlock this feature for your current project.</p>
-      <button id="adModalConfirmBtn" class="red-pill-cta" disabled>Please wait (5s)...</button>
+      <button type="button" id="adModalConfirmBtn" class="primary-pill-cta" disabled>Please wait (5s)...</button>
     </div>
   </div>
 
