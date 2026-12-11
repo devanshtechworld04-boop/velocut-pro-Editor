@@ -1,12 +1,11 @@
 {
   "name": "velocut-pro-studio",
   "version": "4.0.0",
-  "description": "Zero-Server-Cost Offline Video Editor with AdMob & Play Billing",
+  "description": "Zero-Server-Cost Offline Video Editor with AdMob",
   "dependencies": {
     "@capacitor/core": "^6.1.0",
     "@capacitor/android": "^6.1.0",
-    "@capacitor-community/admob": "^6.0.0",
-    "@capgo/capacitor-native-purchases": "^6.0.0"
+    "@capacitor-community/admob": "^6.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.0"
