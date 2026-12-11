@@ -1,0 +1,89 @@
+name: Build VeloCut Pro APK and AAB
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare Web Assets & Sync Capacitor
+        run: |
+          mkdir -p www
+          cp index.html style.css app.js manifest.json privacy-policy.html www/
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Inject AdMob App ID & Permissions into AndroidManifest
+        run: |
+          python3 - << 'EOF'
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              content = f.read()
+
+          permissions = """
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+              <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+              <uses-permission android:name="com.android.vending.BILLING" />
+          """
+          if "com.android.vending.BILLING" not in content:
+              content = content.replace("<application", permissions + "\n    <application", 1)
+
+          admob_meta = """
+                  <meta-data
+                      android:name="com.google.android.gms.ads.APPLICATION_ID"
+                      android:value="ca-app-pub-5317235020851620~9004631084" />
+          """
+          if "com.google.android.gms.ads.APPLICATION_ID" not in content:
+              content = content.replace("</application>", admob_meta + "\n    </application>", 1)
+
+          with open(manifest_path, "w", encoding="utf-8") as f:
+              f.write(content)
+          EOF
+
+      - name: Build Debug APK & Release AAB
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug bundleRelease
+
+      - name: Generate Keystore & Sign Release AAB
+        run: |
+          keytool -genkey -v -keystore velocut-release.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias velocutkey \
+            -storepass VeloCut@2026 -keypass VeloCut@2026 \
+            -dname "CN=Devansh Studio, OU=Mobile, O=DystofflineGamesAppsStudio, L=Hyderabad, S=Telangana, C=IN"
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore velocut-release.jks \
+            -storepass VeloCut@2026 -keypass VeloCut@2026 \
+            android/app/build/outputs/bundle/release/app-release.aab velocutkey
+
+      - name: Upload Build Artifacts (APK, AAB, Keystore)
+        uses: actions/upload-artifact@v4
+        with:
+          name: VeloCut-Pro-Release-Package
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+            velocut-release.jks
+            
