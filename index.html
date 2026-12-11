@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#07080C" />
+  <title>VeloCut Pro 4.0 — Cinema Studio Editor</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: HOME STUDIO HUB ==================== -->
+  <div id="homeScreen" class="screen active">
+    <header class="studio-header">
+      <div class="brand-lockup">
+        <div class="brand-icon">
+          <span class="play-triangle">▶</span>
+        </div>
+        <div>
+          <h1>VeloCut <span id="vipBadgeHeader" class="pro-pill">STUDIO 4.0</span></h1>
+          <p class="subtitle">20 LUTs • 14 FX • 14 Transitions • 60FPS</p>
+        </div>
+      </div>
+      <button id="openProPaywallBtn" class="gold-cta-btn">
+        <span>👑</span> VIP Pass
+      </button>
+    </header>
+
+    <main class="home-content">
+      <!-- Studio Hero Card -->
+      <section class="hero-create-card">
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-text">
+          <div class="hero-badges-row">
+            <span class="badge-chip">CHROMA KEY</span>
+            <span class="badge-chip cyan">BEAT SYNC</span>
+            <span class="badge-chip gold">1080P 60FPS</span>
+          </div>
+          <h2>Cinema-Grade Mobile Video Studio</h2>
+          <p>Edit multi-track videos with 20 color LUTs, 14 live screen effects, 14 smooth transitions & voice FX.</p>
+          <label for="heroUploadInput" class="primary-create-btn">
+            <span class="plus-circle">＋</span> Start New Studio Project
+          </label>
+          <input type="file" id="heroUploadInput" accept="video/*" multiple hidden />
+        </div>
+      </section>
+
+      <!-- Creator Workflow Presets -->
+      <section class="section-block">
+        <div class="section-head">
+          <h3>Quick Studio Templates</h3>
+          <span class="hint-tag">1-Tap Ratio</span>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" id="quickReelsBtn">
+            <div class="q-icon purple">📱</div>
+            <div class="q-info">
+              <strong>Reels / Shorts</strong>
+              <span>9:16 Vertical HD</span>
+            </div>
+          </button>
+          <button class="quick-card" id="quickYoutubeBtn">
+            <div class="q-icon cyan">🎬</div>
+            <div class="q-info">
+              <strong>YouTube Cinema</strong>
+              <span>16:9 Widescreen</span>
+            </div>
+          </button>
+          <button class="quick-card" id="quickChromaBtn">
+            <div class="q-icon emerald">🟩</div>
+            <div class="q-info">
+              <strong>Green Screen</strong>
+              <span>Chroma Key Layer</span>
+            </div>
+          </button>
+          <button class="quick-card" id="quickAudioBtn">
+            <div class="q-icon amber">🎙️</div>
+            <div class="q-info">
+              <strong>Voice & Beat FX</strong>
+              <span>Dub & Visualizer</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- NATIVE AD PLACEMENT -->
+      <section class="native-ad-card" id="homeNativeAdCard">
+        <div class="native-ad-top">
+          <span class="ad-attribution">Ad • Sponsored</span>
+          <span class="ad-network-tag">AdMob Native</span>
+        </div>
+        <div class="native-ad-body">
+          <div class="native-ad-icon">✨</div>
+          <div class="native-ad-copy">
+            <h4>Pro Creator LUTs & Transition Pack</h4>
+            <p>Unlock Hollywood color grading, RGB glitch & 60FPS rendering.</p>
+          </div>
+          <button class="native-ad-cta" onclick="AdManager.triggerNativeClick()">Open</button>
+        </div>
+      </section>
+
+      <!-- Offline Saved Projects -->
+      <section class="section-block">
+        <div class="section-head">
+          <h3>Recent Studio Projects</h3>
+          <span id="draftCountBadge" class="hint-tag">0 Saved</span>
+        </div>
+        <div id="projectsList" class="projects-list">
+          <div class="empty-drafts">No saved projects yet. Tap <strong>Start New Studio Project</strong> above.</div>
+        </div>
+      </section>
+    </main>
+
+    <div id="homeBannerSlot" class="admob-banner-dock">
+      <span class="ad-pill">AD</span>
+      <span class="ad-banner-text">AdMob Adaptive Banner (320x50) • Active</span>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: PRO NLE STUDIO EDITOR ==================== -->
+  <div id="editorScreen" class="screen">
+    <!-- Top Precision Toolbar -->
+    <header class="editor-topbar">
+      <div class="top-left-group">
+        <button id="backHomeBtn" class="icon-btn" title="Save & Re-Lock">←</button>
+        <button id="undoBtn" class="icon-btn" title="Undo">↩</button>
+        <button id="redoBtn" class="icon-btn" title="Redo">↪</button>
+        <input type="text" id="projectTitleInput" class="project-title-input" value="Studio_01" maxlength="22" />
+      </div>
+      <div class="export-controls-group">
+        <select id="exportResolution" class="compact-select" title="Resolution">
+          <option value="720" selected>720p</option>
+          <option value="1080">1080p 👑</option>
+        </select>
+        <select id="exportFps" class="compact-select" title="Frame Rate">
+          <option value="30" selected>30fps</option>
+          <option value="60">60fps 👑</option>
+        </select>
+        <button id="openExportModalBtn" class="export-glow-btn">Export ↑</button>
+      </div>
+    </header>
+
+    <!-- Live GPU Preview Monitor -->
+    <section class="preview-stage">
+      <div class="stage-meta-bar">
+        <div class="stage-left-pills">
+          <span id="aspectBadge" class="meta-pill">9:16</span>
+          <span id="watermarkStatusBadge" class="meta-pill warn">WM: ON</span>
+        </div>
+        <div class="vu-meter-box" title="Live Audio Output Level">
+          <div id="vuBarL" class="vu-fill"></div>
+          <div id="vuBarR" class="vu-fill"></div>
+        </div>
+        <div class="stage-right-btns">
+          <button id="grabThumbnailBtn" class="mini-ghost-btn" title="Save HD Cover PNG">📷 Cover</button>
+          <button id="toggleGridBtn" class="mini-ghost-btn" title="Safe Frame Grid">⊞ Grid</button>
+        </div>
+      </div>
+
+      <div id="canvasWrapper" class="canvas-wrapper">
+        <canvas id="previewCanvas" width="720" height="1280"></canvas>
+        <div id="gridOverlay" class="safe-grid-overlay hidden"></div>
+      </div>
+
+      <!-- Studio Transport & Precision Scrubber -->
+      <div class="transport-bar">
+        <span id="currentTimeDisplay" class="timecode">00:00.0</span>
+        <div class="transport-buttons">
+          <button id="stepBackBtn" class="t-btn" title="-0.5s">↺</button>
+          <button id="playPauseBtn" class="play-circle-btn" title="Play / Pause">▶</button>
+          <button id="stepFwdBtn" class="t-btn" title="+0.5s">↻</button>
+        </div>
+        <span id="totalTimeDisplay" class="timecode">00:00.0</span>
+      </div>
+      <div class="scrubber-ruler-wrap">
+        <div class="ruler-ticks"></div>
+        <input type="range" id="scrubberSlider" class="scrubber-range" min="0" max="100" step="0.1" value="0" />
+      </div>
+    </section>
+
+    <!-- Multi-Track NLE Timeline -->
+    <section class="timeline-deck">
+      <div class="timeline-actions-strip">
+        <div class="tl-left-btns">
+          <label for="addMoreInput" class="tl-chip-btn accent">＋ Clip</label>
+          <input type="file" id="addMoreInput" accept="video/*" multiple hidden />
+          <button id="splitClipBtn" class="tl-chip-btn">✂ Split</button>
+          <button id="dupClipBtn" class="tl-chip-btn">⧉ Clone</button>
+          <button id="deleteClipBtn" class="tl-chip-btn danger">🗑 Del</button>
+        </div>
+        <span id="activeClipBadge" class="tl-info-tag">Clip 1/1</span>
+      </div>
+
+      <div class="tracks-container">
+        <div class="track-row">
+          <span class="track-label">🎬</span>
+          <div id="timelineClipsTrack" class="clips-strip"></div>
+        </div>
+        <div class="track-row">
+          <span class="track-label">🎞️</span>
+          <div id="timelinePipTrack" class="overlay-strip">No PiP / Chroma layer</div>
+        </div>
+        <div class="track-row">
+          <span class="track-label">𝐓</span>
+          <div id="timelineTextTrack" class="overlay-strip">No timed captions</div>
+        </div>
+        <div class="track-row">
+          <span class="track-label">🎵</span>
+          <div id="timelineBgmTrack" class="overlay-strip">Original Audio Track</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contextual Pro Tool Drawer -->
+    <section class="tool-drawer">
+      <!-- PANEL 1: EDIT / TRIM / SPEED / PAN-ZOOM / CINEMA BARS -->
+      <div id="panel-edit" class="tool-panel active">
+        <div class="sliders-two-col">
+          <div class="control-row">
+            <label>Trim Start: <strong id="trimStartVal">0.0s</strong></label>
+            <input type="range" id="trimStartSlider" min="0" max="10" step="0.1" value="0" />
+          </div>
+          <div class="control-row">
+            <label>Trim End: <strong id="trimEndVal">10.0s</strong></label>
+            <input type="range" id="trimEndSlider" min="0.5" max="10" step="0.1" value="10" />
+          </div>
+          <div class="control-row">
+            <label>Pan & Zoom Start: <strong id="panStartVal">1.0x</strong></label>
+            <input type="range" id="panStartSlider" min="0.8" max="2.0" step="0.05" value="1" />
+          </div>
+          <div class="control-row">
+            <label>Pan & Zoom End: <strong id="panEndVal">1.0x</strong></label>
+            <input type="range" id="panEndSlider" min="0.8" max="2.0" step="0.05" value="1" />
+          </div>
+        </div>
+        <div class="inline-tools-grid">
+          <div class="select-box">
+            <span>Speed</span>
+            <select id="speedSelect">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+              <option value="4">4.0x</option>
+            </select>
+          </div>
+          <button id="rotateBtn" class="panel-action-btn">⟳ 90°</button>
+          <button id="flipHBtn" class="panel-action-btn">⇄ Flip</button>
+          <button id="cinemaBarsBtn" class="panel-action-btn">🎬 Cinema 2.35:1 👑</button>
+          <button id="videoFadeBtn" class="panel-action-btn">🌑 Fade In/Out 👑</button>
+        </div>
+      </div>
+
+      <!-- PANEL 2: MULTI-LAYER PiP & BLENDING -->
+      <div id="panel-layer" class="tool-panel">
+        <div class="inline-tools-grid">
+          <label for="pipMediaInput" class="accent-sm-btn">＋ Add Video / Photo Layer</label>
+          <input type="file" id="pipMediaInput" accept="video/*,image/*" hidden />
+          <select id="pipBlendSelect">
+            <option value="source-over">Blend: Normal (Free)</option>
+            <option value="screen">Blend: Screen 👑</option>
+            <option value="multiply">Blend: Multiply 👑</option>
+            <option value="overlay">Blend: Overlay 👑</option>
+            <option value="lighten">Blend: Lighten 👑</option>
+          </select>
+          <button id="removePipBtn" class="panel-action-btn">Remove</button>
+        </div>
+        <div class="sliders-two-col">
+          <div class="control-row"><label>Layer Scale</label><input type="range" id="pipScaleSlider" min="0.15" max="1.5" step="0.05" value="0.45" /></div>
+          <div class="control-row"><label>Layer Opacity</label><input type="range" id="pipOpacitySlider" min="0.1" max="1" step="0.05" value="1" /></div>
+          <div class="control-row"><label>Pos X</label><input type="range" id="pipXSlider" min="5" max="95" value="50" /></div>
+          <div class="control-row"><label>Pos Y</label><input type="range" id="pipYSlider" min="5" max="95" value="50" /></div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: CHROMA KEY (GREEN SCREEN) -->
+      <div id="panel-chroma" class="tool-panel">
+        <div class="inline-tools-grid">
+          <button id="toggleChromaBtn" class="gold-sm-btn">🟩 Enable Chroma Key 👑</button>
+          <label class="color-chip">Key <input type="color" id="chromaColorPicker" value="#00FF00" /></label>
+          <span id="chromaStatusTag" class="sub-note">Import Green Screen media in Layers first.</span>
+        </div>
+        <div class="sliders-two-col">
+          <div class="control-row"><label>Color Similarity</label><input type="range" id="chromaSimSlider" min="15" max="180" value="75" /></div>
+          <div class="control-row"><label>Edge Smoothness</label><input type="range" id="chromaSmoothSlider" min="5" max="80" value="25" /></div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: CANVAS & ASPECT RATIO -->
+      <div id="panel-canvas" class="tool-panel">
+        <div class="ratio-pills-row">
+          <button class="ratio-btn active" data-ratio="9:16">9:16 Reels</button>
+          <button class="ratio-btn" data-ratio="16:9">16:9 YT</button>
+          <button class="ratio-btn" data-ratio="1:1">1:1 Square</button>
+          <button class="ratio-btn" data-ratio="4:5">4:5 Feed</button>
+        </div>
+        <div class="inline-tools-grid">
+          <button class="bg-mode-btn active" data-bg="blur">🌫 Blur BG</button>
+          <button class="bg-mode-btn" data-bg="solid">🎨 Solid BG</button>
+          <label class="color-chip">Color <input type="color" id="bgColorPicker" value="#07080C" /></label>
+        </div>
+        <div class="control-row"><label>Frame Zoom</label><input type="range" id="zoomSlider" min="0.5" max="2.2" step="0.05" value="1" /></div>
+      </div>
+
+      <!-- PANEL 5: 20 COLOR LUTs & 14 LIVE SCREEN FX -->
+      <div id="panel-filters" class="tool-panel">
+        <div class="sub-section-label">Color LUTs (20 Studio Presets)</div>
+        <div id="filterPresetsGrid" class="lut-cards-row"></div>
+
+        <div class="sub-section-label">Live Screen Effects (14 Studio FX)</div>
+        <div id="screenFxGrid" class="presets-scroll-row"></div>
+
+        <div class="sliders-two-col">
+          <div class="control-row"><label>Brightness</label><input type="range" id="brightnessSlider" min="50" max="160" value="100" /></div>
+          <div class="control-row"><label>Contrast</label><input type="range" id="contrastSlider" min="50" max="170" value="100" /></div>
+          <div class="control-row"><label>Saturation</label><input type="range" id="saturateSlider" min="0" max="200" value="100" /></div>
+          <div class="control-row"><label>Warmth / Temp</label><input type="range" id="warmthSlider" min="-35" max="35" value="0" /></div>
+        </div>
+      </div>
+
+      <!-- PANEL 6: 14 PRO TRANSITIONS & STICKERS -->
+      <div id="panel-transitions" class="tool-panel">
+        <div class="sub-section-label">Clip Transitions (14 Motion Styles)</div>
+        <div id="transitionsGrid" class="presets-scroll-row"></div>
+        <div class="control-row">
+          <label>Transition Duration: <strong id="transDurVal">0.7s</strong></label>
+          <input type="range" id="transDurSlider" min="0.2" max="2.0" step="0.1" value="0.7" />
+        </div>
+        <div class="stickers-row">
+          <button class="sticker-btn" data-sticker="🔥" data-free="true">🔥 Free</button>
+          <button class="sticker-btn" data-sticker="👑">👑</button>
+          <button class="sticker-btn" data-sticker="⚡">⚡</button>
+          <button class="sticker-btn" data-sticker="💯">💯</button>
+          <button class="sticker-btn" data-sticker="🎬">🎬</button>
+          <button class="sticker-btn" data-sticker="🔔">🔔</button>
+          <button class="sticker-btn" data-sticker="🚀">🚀</button>
+          <button id="clearStickersBtn" class="panel-action-btn">Clear</button>
+        </div>
+      </div>
+
+      <!-- PANEL 7: CAPTIONS, SRT & WATERMARK -->
+      <div id="panel-text" class="tool-panel">
+        <div class="text-input-row">
+          <input type="text" id="textInput" placeholder="Enter caption or lyrics..." maxlength="60" />
+          <button id="addTextBtn" class="accent-sm-btn">＋ Add</button>
+        </div>
+        <div class="inline-tools-grid">
+          <select id="textStyleSelect">
+            <option value="pill">Style: Pill (Free)</option>
+            <option value="neon">Style: Neon Glow 👑</option>
+            <option value="karaoke">Style: Viral Pop 👑</option>
+            <option value="outline">Style: Outline 👑</option>
+          </select>
+          <label class="color-chip">Text <input type="color" id="textColorPicker" value="#FFFFFF" /></label>
+          <label class="color-chip">Accent <input type="color" id="textBgPicker" value="#7C3AED" /></label>
+          <label for="srtUploadInput" class="panel-action-btn">📄 .SRT</label>
+          <input type="file" id="srtUploadInput" accept=".srt,text/plain" hidden />
+        </div>
+        <div class="sliders-two-col">
+          <div class="control-row"><label>From: <strong id="capStartVal">0.0s</strong></label><input type="range" id="capStartSlider" min="0" max="30" step="0.5" value="0" /></div>
+          <div class="control-row"><label>To: <strong id="capEndVal">5.0s</strong></label><input type="range" id="capEndSlider" min="0.5" max="60" step="0.5" value="5" /></div>
+          <div class="control-row"><label>Pos X</label><input type="range" id="textXSlider" min="10" max="90" value="50" /></div>
+          <div class="control-row"><label>Pos Y</label><input type="range" id="textYSlider" min="10" max="90" value="80" /></div>
+        </div>
+        <div class="inline-tools-grid">
+          <label for="logoUploadInput" class="panel-action-btn">🖼 Brand Logo 👑</label>
+          <input type="file" id="logoUploadInput" accept="image/*" hidden />
+          <button id="removeWatermarkAdBtn" class="gold-sm-btn">🚫 No Watermark 👑</button>
+          <button id="clearTextsBtn" class="panel-action-btn">Clear</button>
+        </div>
+      </div>
+
+      <!-- PANEL 8: FREEHAND BRUSH DRAW -->
+      <div id="panel-draw" class="tool-panel">
+        <div class="inline-tools-grid">
+          <button id="toggleDrawBtn" class="gold-sm-btn">🖌️ Enable Brush Draw 👑</button>
+          <label class="color-chip">Ink <input type="color" id="drawColorPicker" value="#06B6D4" /></label>
+          <button id="clearDrawBtn" class="panel-action-btn">Clear Drawing</button>
+        </div>
+        <div class="control-row">
+          <label>Brush Thickness</label>
+          <input type="range" id="drawSizeSlider" min="3" max="24" value="7" />
+        </div>
+        <p class="sub-note">Draw directly on the video preview stage with your finger after enabling brush.</p>
+      </div>
+
+      <!-- PANEL 9: AUDIO, VOICE CHANGER, BEAT-SYNC & VISUALIZER -->
+      <div id="panel-audio" class="tool-panel">
+        <div class="inline-tools-grid">
+          <label for="bgmUploadInput" class="accent-sm-btn">🎵 BGM</label>
+          <input type="file" id="bgmUploadInput" accept="audio/*" hidden />
+          <button id="recordVoiceBtn" class="panel-action-btn">🎙️ Rec Voice</button>
+          <select id="voiceChangerSelect">
+            <option value="normal">Voice: Normal (Free)</option>
+            <option value="deep">Voice: Deep Bass 👑</option>
+            <option value="chipmunk">Voice: Chipmunk 👑</option>
+            <option value="robot">Voice: Robot 👑</option>
+            <option value="radio">Voice: Radio 👑</option>
+          </select>
+        </div>
+        <div class="inline-tools-grid">
+          <select id="visualizerSelect">
+            <option value="none">Vis: Off</option>
+            <option value="bars">Vis: Neon Bars (Free)</option>
+            <option value="wave">Vis: Pulse Wave 👑</option>
+            <option value="circle">Vis: Circular Ring 👑</option>
+          </select>
+          <button id="beatSyncBtn" class="panel-action-btn">⚡ Beat-Sync Pulse 👑</button>
+          <button id="extractAudioBtn" class="panel-action-btn">⬇ WAV</button>
+        </div>
+        <div class="sliders-two-col">
+          <div class="control-row"><label>Video Vol</label><input type="range" id="origVolSlider" min="0" max="1" step="0.05" value="1" /></div>
+          <div class="control-row"><label>BGM / Voice Vol</label><input type="range" id="bgmVolSlider" min="0" max="1" step="0.05" value="0.7" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Scrollable 9-Tool Studio Dock -->
+    <nav class="editor-tool-dock">
+      <button class="tool-tab active" data-panel="panel-edit"><span>✂️</span>Edit</button>
+      <button class="tool-tab" data-panel="panel-filters"><span>✨</span>FX/LUT</button>
+      <button class="tool-tab" data-panel="panel-transitions"><span>🔀</span>Trans</button>
+      <button class="tool-tab" data-panel="panel-layer"><span>🎞️</span>Layers</button>
+      <button class="tool-tab" data-panel="panel-chroma"><span>🟩</span>Chroma</button>
+      <button class="tool-tab" data-panel="panel-canvas"><span>📐</span>Ratio</button>
+      <button class="tool-tab" data-panel="panel-text"><span>🔤</span>Captions</button>
+      <button class="tool-tab" data-panel="panel-draw"><span>🖌️</span>Draw</button>
+      <button class="tool-tab" data-panel="panel-audio"><span>🎙️</span>Audio</button>
+    </nav>
+
+    <div id="editorBannerSlot" class="admob-banner-dock">
+      <span class="ad-pill">AD</span>
+      <span class="ad-banner-text">AdMob Adaptive Banner • High-eCPM Slot</span>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 1: EXPORT & AUTO RE-LOCK ==================== -->
+  <div id="exportModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Export Master Video</h3>
+        <button id="closeExportModalBtn" class="icon-btn">✕</button>
+      </div>
+      <div class="export-summary-box">
+        <div class="sum-item"><span>Resolution</span><strong id="sumRes">720p HD</strong></div>
+        <div class="sum-item"><span>Frame Rate</span><strong id="sumFps">30 FPS</strong></div>
+        <div class="sum-item"><span>Watermark</span><strong id="sumWm">Included</strong></div>
+      </div>
+      <p class="sub-note">After download finishes, all session PRO unlocks reset automatically for your next project.</p>
+      <div id="exportProgressBox" class="progress-box hidden">
+        <div class="progress-track"><div id="exportProgressBar" class="progress-fill"></div></div>
+        <p id="exportStatusText">Initializing GPU Pipeline...</p>
+      </div>
+      <button id="startExportBtn" class="primary-create-btn full-w">⚡ Render & Download Video</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PRO SUBSCRIPTION PAYWALL ==================== -->
+  <div id="proSubModal" class="modal-backdrop hidden">
+    <div class="modal-card pro-paywall-card">
+      <div class="modal-head">
+        <h3>👑 VeloCut VIP Pass</h3>
+        <button id="closeProSubModalBtn" class="icon-btn">✕</button>
+      </div>
+      <p class="sub-note">Remove all ads permanently, unlock all 20 LUTs, 14 FX & 14 Transitions forever, and export in 1080p 60FPS.</p>
+      <div class="sub-plans-grid">
+        <button id="buyMonthlySubBtn" class="sub-plan-btn">
+          <strong>Monthly VIP</strong>
+          <span>₹99 / Month • Ad-Free</span>
+        </button>
+        <button id="buyYearlySubBtn" class="sub-plan-btn best">
+          <span class="save-badge">BEST VALUE</span>
+          <strong>Yearly VIP</strong>
+          <span>₹499 / Year • All PRO</span>
+        </button>
+      </div>
+      <button id="watchSessionAdBtn" class="panel-action-btn full-w">🎬 Or Watch 1 Ad (Unlock Current Project Only)</button>
+      <button id="restoreSubBtn" class="mini-ghost-btn full-w">Restore Google Play Purchase</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: INTERNET & ADS REQUIRED GATE ==================== -->
+  <div id="offlineGateModal" class="modal-backdrop hidden">
+    <div class="modal-card ad-sim-card">
+      <div class="ad-graphic">📡</div>
+      <h3>Internet & Ads Required</h3>
+      <p class="sub-note">VeloCut Pro is free via ads. Please enable Mobile Data or Wi-Fi and disable ad blockers to continue.</p>
+      <button id="retryConnectionBtn" class="primary-create-btn full-w">🔄 Check Connection & Retry</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: ADMOB AD PREVIEW ==================== -->
+  <div id="adSimModal" class="modal-backdrop hidden">
+    <div class="modal-card ad-sim-card">
+      <div class="ad-sim-header">
+        <span id="adSimBadge" class="ad-pill">REWARDED AD</span>
+        <span id="adSimTimer" class="timer-pill">5s</span>
+      </div>
+      <div class="ad-sim-visual">
+        <div class="ad-graphic">💎</div>
+        <h3 id="adSimTitle">Sponsor Video</h3>
+        <p id="adSimDesc">Watching this ad unlocks this PRO feature for your current project.</p>
+      </div>
+      <button id="adSimActionBtn" class="gold-cta-btn full-w" disabled>Please wait (5s)...</button>
+    </div>
+  </div>
+
+  <video id="masterVideoEl" playsinline crossorigin="anonymous" hidden></video>
+  <video id="pipVideoEl" playsinline loop muted crossorigin="anonymous" hidden></video>
+  <audio id="bgmAudioEl" crossorigin="anonymous" hidden></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
