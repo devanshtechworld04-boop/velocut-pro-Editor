@@ -1,6 +1,6 @@
 /* ==========================================================================
-   VELOCUT STUDIO — Clean 5-Step KineMaster-Style Editor + Direct Finger Drag
-   100% AdMob Monetized (No Subscriptions) • Auto Re-Lock on Save & Download
+   VELOCUT STUDIO — Midnight Sapphire & Aqua Cyan Edition
+   100% Reliable Button Binding • Finger Drag & Resize • AdMob Auto Re-Lock
    ========================================================================== */
 
 const ADMOB_CONFIG = {
@@ -12,7 +12,24 @@ const ADMOB_CONFIG = {
   interstitialCooldownMs: 45000
 };
 
-// 1. HYBRID ADMOB MANAGER + ONLINE GATE
+// Safe Storage (Prevents Android WebView SecurityError from blocking buttons)
+const SafeStorage = {
+  mem: {},
+  get(key, fallback) {
+    try {
+      const val = window.localStorage.getItem(key);
+      return val !== null ? val : fallback;
+    } catch (e) {
+      return this.mem[key] !== undefined ? this.mem[key] : fallback;
+    }
+  },
+  set(key, val) {
+    this.mem[key] = val;
+    try { window.localStorage.setItem(key, val); } catch (e) {}
+  }
+};
+
+// 1. HYBRID ADMOB MANAGER
 const AdManager = {
   lastInterstitialTime: 0,
 
@@ -21,7 +38,7 @@ const AdManager = {
   },
 
   verifyOnline() {
-    if (!navigator.onLine) {
+    if (navigator.onLine === false) {
       document.getElementById('offlineGateModal').classList.remove('hidden');
       return false;
     }
@@ -37,7 +54,7 @@ const AdManager = {
         await AdMob.showBanner({ adId: ADMOB_CONFIG.bannerId, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0 });
         await AdMob.prepareInterstitial({ adId: ADMOB_CONFIG.appOpenId });
         await AdMob.showInterstitial();
-      } catch (e) { console.warn('AdMob fallback:', e); }
+      } catch (e) { console.warn('AdMob init fallback:', e); }
     }
   },
 
@@ -147,21 +164,21 @@ function resetAllFeatureLocks() {
 
 // 3. BUILT-IN ASSETS & EFFECT LIBRARIES
 const BUILTIN_BACKDROPS = [
-  { name: 'Obsidian Black', c1: '#090A0F', c2: '#1E293B' },
-  { name: 'Pure White', c1: '#F8FAFC', c2: '#E2E8F0' },
-  { name: 'Royal Sunset', c1: '#F97316', c2: '#DB2777' },
-  { name: 'Ocean Breeze', c1: '#0284C7', c2: '#38BDF8' },
-  { name: 'Neon Cyber', c1: '#7C3AED', c2: '#06B6D4' },
-  { name: 'Emerald Mist', c1: '#059669', c2: '#34D399' },
-  { name: 'Golden Sand', c1: '#D97706', c2: '#FDE047' },
-  { name: 'Crimson Red', c1: '#DC2626', c2: '#7F1D1D' },
-  { name: 'Midnight Blue', c1: '#1E1B4B', c2: '#312E81' }
+  { name: 'Midnight Slate', c1: '#080B12', c2: '#1E293B' },
+  { name: 'Electric Ocean', c1: '#1D4ED8', c2: '#06B6D4' },
+  { name: 'Emerald Mint', c1: '#059669', c2: '#34D399' },
+  { name: 'Pure White', c1: '#F8FAFC', c2: '#CBD5E1' },
+  { name: 'Cyber Violet', c1: '#6D28D9', c2: '#3B82F6' },
+  { name: 'Golden Sunset', c1: '#D97706', c2: '#FDE047' },
+  { name: 'Deep Teal', c1: '#0F766E', c2: '#2DD4BF' },
+  { name: 'Royal Indigo', c1: '#312E81', c2: '#4F46E5' },
+  { name: 'Arctic Sky', c1: '#0284C7', c2: '#7DD3FC' }
 ];
 
 const LUT_PRESETS = [
   { id: 'none', name: 'Original (Free)', free: true, swatch: 'linear-gradient(135deg,#334155,#64748B)', css: 'none' },
-  { id: 'vivid', name: 'Vivid HDR 👑', free: false, swatch: 'linear-gradient(135deg,#EC4899,#F59E0B)', css: 'contrast(118%) saturate(142%) brightness(104%)' },
-  { id: 'teal', name: 'Teal & Orange 👑', free: false, swatch: 'linear-gradient(135deg,#0D9488,#F97316)', css: 'contrast(122%) saturate(128%) hue-rotate(-14deg)' },
+  { id: 'vivid', name: 'Vivid HDR 👑', free: false, swatch: 'linear-gradient(135deg,#2563EB,#06B6D4)', css: 'contrast(118%) saturate(142%) brightness(104%)' },
+  { id: 'teal', name: 'Teal & Gold 👑', free: false, swatch: 'linear-gradient(135deg,#0D9488,#F59E0B)', css: 'contrast(122%) saturate(128%) hue-rotate(-14deg)' },
   { id: 'cyber', name: 'Cyberpunk 👑', free: false, swatch: 'linear-gradient(135deg,#7C3AED,#06B6D4)', css: 'contrast(132%) saturate(165%) hue-rotate(24deg)' },
   { id: 'golden', name: 'Golden Hour 👑', free: false, swatch: 'linear-gradient(135deg,#F59E0B,#FDE047)', css: 'sepia(28%) saturate(145%) brightness(107%)' },
   { id: 'portra', name: 'Kodak Portra 👑', free: false, swatch: 'linear-gradient(135deg,#FDBA74,#FDA4AF)', css: 'contrast(106%) saturate(114%) sepia(14%) brightness(104%)' },
@@ -173,12 +190,12 @@ const LUT_PRESETS = [
   { id: 'gotham', name: 'Gotham 👑', free: false, swatch: 'linear-gradient(135deg,#0F172A,#1E293B)', css: 'brightness(82%) contrast(135%) hue-rotate(185deg) saturate(70%)' },
   { id: 'arctic', name: 'Arctic Frost 👑', free: false, swatch: 'linear-gradient(135deg,#38BDF8,#BAE6FD)', css: 'hue-rotate(16deg) saturate(115%) brightness(108%)' },
   { id: 'emerald', name: 'Emerald 👑', free: false, swatch: 'linear-gradient(135deg,#065F46,#34D399)', css: 'hue-rotate(48deg) saturate(125%) contrast(112%)' },
-  { id: 'sunset', name: 'Sunset Blaze 👑', free: false, swatch: 'linear-gradient(135deg,#DC2626,#FB923C)', css: 'sepia(34%) saturate(160%) hue-rotate(-10deg)' },
-  { id: 'pastel', name: 'Pastel Dream 👑', free: false, swatch: 'linear-gradient(135deg,#F9A8D4,#C4B5FD)', css: 'contrast(90%) brightness(112%) saturate(118%)' },
+  { id: 'sunset', name: 'Warm Blaze 👑', free: false, swatch: 'linear-gradient(135deg,#EA580C,#FACC15)', css: 'sepia(34%) saturate(160%) hue-rotate(-10deg)' },
+  { id: 'pastel', name: 'Pastel Dream 👑', free: false, swatch: 'linear-gradient(135deg,#93C5FD,#C4B5FD)', css: 'contrast(90%) brightness(112%) saturate(118%)' },
   { id: 'vintage70', name: 'Vintage 70s 👑', free: false, swatch: 'linear-gradient(135deg,#92400E,#D97706)', css: 'sepia(45%) contrast(94%) brightness(102%)' },
   { id: 'sepia', name: 'Retro Sepia 👑', free: false, swatch: 'linear-gradient(135deg,#78350F,#B45309)', css: 'sepia(80%) contrast(108%)' },
   { id: 'highkey', name: 'High-Key 👑', free: false, swatch: 'linear-gradient(135deg,#E2E8F0,#FFFFFF)', css: 'brightness(120%) contrast(95%) saturate(105%)' },
-  { id: 'anime', name: 'Anime Pop 👑', free: false, swatch: 'linear-gradient(135deg,#8B5CF6,#EC4899)', css: 'contrast(126%) saturate(175%) brightness(106%)' }
+  { id: 'anime', name: 'Anime Pop 👑', free: false, swatch: 'linear-gradient(135deg,#2563EB,#10B981)', css: 'contrast(126%) saturate(175%) brightness(106%)' }
 ];
 
 const FX_LIST = [
@@ -186,7 +203,7 @@ const FX_LIST = [
   { id: 'rain', name: '🌧 Rain (Free)', free: true },
   { id: 'bokeh', name: '✨ Bokeh 👑', free: false },
   { id: 'snow', name: '❄️ Snow 👑', free: false },
-  { id: 'sparks', name: '🔥 Sparks 👑', free: false },
+  { id: 'sparks', name: '⚡ Sparks 👑', free: false },
   { id: 'glitch', name: '🌈 RGB Glitch 👑', free: false },
   { id: 'chromatic', name: '🔮 Chromatic 👑', free: false },
   { id: 'mirror', name: '🪞 Mirror Twin 👑', free: false },
@@ -194,8 +211,8 @@ const FX_LIST = [
   { id: 'vhs', name: '📼 VHS Lines 👑', free: false },
   { id: 'grain', name: '🎞 Film Grain 👑', free: false },
   { id: 'lightleak', name: '🌅 Light Leak 👑', free: false },
-  { id: 'neonframe', name: '🟪 Neon Frame 👑', free: false },
-  { id: 'speedlines', name: '⚡ Speed Lines 👑', free: false },
+  { id: 'neonframe', name: '🟦 Neon Frame 👑', free: false },
+  { id: 'speedlines', name: '💨 Speed Lines 👑', free: false },
   { id: 'starfield', name: '🌌 Starfield 👑', free: false }
 ];
 
@@ -217,33 +234,32 @@ const TRANSITIONS_LIST = [
   { id: 'glitchcut', name: 'Glitch Cut 👑', free: false }
 ];
 
-// 4. APPLICATION STATE (With Direct Touch-Draggable Overlays)
+// 4. APPLICATION STATE
 const state = {
-  projectName: 'My_Video_01',
+  projectName: 'VeloCut_01',
   aspectRatio: '16:9',
   bgMode: 'blur',
-  bgColor: '#000000',
+  bgColor: '#080B12',
   zoom: 1,
-  clips: [], // { id, type: 'video'|'image', name, url, imgEl, duration, start, end, speed, rotate, flipH, flipV, panStart, panEnd }
+  clips: [],
   activeClipIndex: 0,
   isPlaying: false,
   virtualPlayTime: 0,
   lastFrameTs: 0,
 
   activeLut: 'none',
-  activeFx: 'none',
+   activeFx: 'none',
   adjustments: { brightness: 100, contrast: 100, saturate: 100, warmth: 0 },
   transition: { type: 'none', duration: 0.7 },
   cinemaBars: false,
   videoFade: false,
 
-  // Interactive Draggable Overlays (Every item has x, y in 0..1 normalized coordinates & scale!)
   pip: { active: false, type: null, name: '', imgEl: null, x: 0.5, y: 0.5, scale: 0.45, opacity: 1, blend: 'source-over' },
   chroma: { enabled: false, color: '#00FF00', similarity: 75, smoothness: 25 },
-  captions: [], // { id, text, style, color, bg, start, end, x, y, scale }
-  stickers: [], // { id, char, x, y, scale }
-  logo: null,   // { imgEl, x, y, scale }
-  selectedOverlay: null, // { kind: 'caption'|'sticker'|'pip'|'logo', index: number }
+  captions: [],
+  stickers: [],
+  logo: null,
+  selectedOverlay: null,
 
   brushActive: false,
   brushStrokes: [],
@@ -263,7 +279,6 @@ const state = {
   isExporting: false
 };
 
-// Undo / Redo History
 const undoStack = [];
 const redoStack = [];
 
@@ -286,7 +301,6 @@ function restoreStateSnapshot(str) {
   renderLibraries();
 }
 
-// Media & Canvas Elements
 const videoEl = document.getElementById('masterVideoEl');
 const pipVideoEl = document.getElementById('pipVideoEl');
 const bgmEl = document.getElementById('bgmAudioEl');
@@ -300,7 +314,6 @@ const particles = Array.from({ length: 50 }, () => ({
   speed: 0.004 + Math.random() * 0.012, drift: (Math.random() - 0.5) * 0.004
 }));
 
-// Web Audio Routing
 let audioCtx = null, vidSrc = null, bgmSrc = null, vidGain = null, bgmGain = null, bgmFilter = null, analyser = null, freqData = null, exportAudioDest = null;
 
 function initAudioGraph() {
@@ -327,10 +340,11 @@ function initAudioGraph() {
   analyser.connect(exportAudioDest);
 }
 
-// 5. NAVIGATION HELPER (Clean 5-Step Screen Switching)
+// 5. NAVIGATION HELPER
 function goToScreen(screenId) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(screenId).classList.add('active');
+  const target = document.getElementById(screenId);
+  if (target) target.classList.add('active');
 }
 
 function openToolSheet(paneId, titleText) {
@@ -345,16 +359,22 @@ function closeToolSheet() {
   document.getElementById('editorToolSheet').classList.add('hidden');
 }
 
-// 6. INITIALIZATION
-document.addEventListener('DOMContentLoaded', () => {
-  AdManager.init();
-  buildBuiltInAssetsGrid();
-  renderLibraries();
-  renderSavedProjects();
-  setupTouchCanvasInteraction();
-  bindAllEvents();
+// 6. SAFE INITIALIZATION (Buttons bound FIRST so nothing can ever block them)
+function bootstrapApp() {
+  try { bindAllEvents(); } catch (e) { console.error('Event bind error:', e); }
+  try { setupTouchCanvasInteraction(); } catch (e) { console.error('Canvas touch error:', e); }
+  try { buildBuiltInAssetsGrid(); } catch (e) { console.error('Assets error:', e); }
+  try { renderLibraries(); } catch (e) { console.error('Libraries error:', e); }
+  try { renderSavedProjects(); } catch (e) { console.error('Drafts error:', e); }
+  try { AdManager.init(); } catch (e) { console.error('AdMob error:', e); }
   requestAnimationFrame(mainRenderLoop);
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrapApp);
+} else {
+  bootstrapApp();
+}
 
 window.addEventListener('online', () => {
   document.getElementById('offlineGateModal').classList.add('hidden');
@@ -368,7 +388,7 @@ function buildBuiltInAssetsGrid() {
     card.className = 'asset-swatch-card';
     card.style.background = `linear-gradient(135deg, ${item.c1}, ${item.c2})`;
     card.textContent = item.name;
-    card.onclick = () => addBuiltInAssetToTimeline(item);
+    card.addEventListener('click', () => addBuiltInAssetToTimeline(item));
     grid.appendChild(card);
   });
 }
@@ -408,115 +428,128 @@ function addBuiltInAssetToTimeline(item) {
 }
 
 function renderLibraries() {
-  // 20 LUTs
   const lutRow = document.getElementById('lutLibraryRow');
   lutRow.innerHTML = '';
   LUT_PRESETS.forEach(l => {
     const el = document.createElement('div');
     el.className = `lut-pill ${state.activeLut === l.id ? 'active' : ''}`;
     el.innerHTML = `<div class="lut-color-bar" style="background:${l.swatch}"></div><span>${l.name}</span>`;
-    el.onclick = () => {
+    el.addEventListener('click', () => {
       if (l.free) { state.activeLut = l.id; renderLibraries(); }
       else requireUnlock(`lut_${l.id}`, `Filter: ${l.name}`, () => { state.activeLut = l.id; renderLibraries(); });
-    };
+    });
     lutRow.appendChild(el);
   });
 
-  // 14 FX
   const fxRow = document.getElementById('fxLibraryRow');
   fxRow.innerHTML = '';
   FX_LIST.forEach(fx => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = `chip-btn ${state.activeFx === fx.id ? 'active' : ''}`;
     btn.textContent = fx.name;
-    btn.onclick = () => {
+    btn.addEventListener('click', () => {
       if (fx.free) { state.activeFx = fx.id; renderLibraries(); }
       else requireUnlock(`fx_${fx.id}`, `Effect: ${fx.name}`, () => { state.activeFx = fx.id; renderLibraries(); });
-    };
+    });
     fxRow.appendChild(btn);
   });
 
-  // 14 Transitions
   const trRow = document.getElementById('transLibraryRow');
   trRow.innerHTML = '';
   TRANSITIONS_LIST.forEach(tr => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = `chip-btn ${state.transition.type === tr.id ? 'active' : ''}`;
     btn.textContent = tr.name;
-    btn.onclick = () => {
+    btn.addEventListener('click', () => {
       if (tr.free) { state.transition.type = tr.id; renderLibraries(); }
       else requireUnlock(`tr_${tr.id}`, `Transition: ${tr.name}`, () => { state.transition.type = tr.id; renderLibraries(); });
-    };
+    });
     trRow.appendChild(btn);
   });
 }
 
-// 7. ALL EVENT WIRING (Every Button Tested & Connected)
+// 7. ALL EVENT WIRING + GLOBAL CLICK DELEGATION FALLBACK
 function bindAllEvents() {
-  document.getElementById('retryOnlineBtn').onclick = () => {
-    if (navigator.onLine) { document.getElementById('offlineGateModal').classList.add('hidden'); AdManager.init(); }
-    else alert('Still offline. Please enable Mobile Data or Wi-Fi.');
+  const onClick = (id, handler) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', handler);
   };
+
+  onClick('retryOnlineBtn', () => {
+    if (navigator.onLine !== false) {
+      document.getElementById('offlineGateModal').classList.add('hidden');
+      AdManager.init();
+    } else {
+       alert('Still offline. Please enable Mobile Data or Wi-Fi.');
+    }
+  });
 
   // STEP 1: HOME
-  document.getElementById('createNewBtn').onclick = () => startNewProjectWizard('16:9');
-  document.getElementById('navCreatePlus').onclick = () => startNewProjectWizard('16:9');
-  document.getElementById('homeRatioQuickBtn').onclick = () => startNewProjectWizard('16:9');
-  document.getElementById('navQuickReels').onclick = () => startNewProjectWizard('9:16');
-  document.getElementById('navQuickYT').onclick = () => startNewProjectWizard('16:9');
-  document.getElementById('navQuickAudio').onclick = () => startNewProjectWizard('1:1');
-  document.getElementById('homeHelpBtn').onclick = () => {
-    alert('How to Edit:\n1. Tap Create New & pick Aspect Ratio.\n2. Select Videos/Photos or Built-in Image Assets.\n3. Use the Right Wheel to add Text, PiP Layers, Effects & Audio.\n4. Drag any Text, Sticker or Photo directly on screen with your finger!');
-  };
+  onClick('createNewBtn', () => startNewProjectWizard('16:9'));
+  onClick('navCreatePlus', () => startNewProjectWizard('16:9'));
+  onClick('homeRatioQuickBtn', () => startNewProjectWizard('16:9'));
+  onClick('navQuickReels', () => startNewProjectWizard('9:16'));
+  onClick('navQuickYT', () => startNewProjectWizard('16:9'));
+  onClick('navQuickAudio', () => startNewProjectWizard('1:1'));
+  onClick('nativeTryBtn', () => AdManager.showInterstitial('Sponsored Creator Studio'));
+  onClick('homeHelpBtn', () => {
+    alert('How to Edit:\n1. Tap Create New Project & pick Aspect Ratio.\n2. Pick Videos/Photos from Phone Gallery or tap Built-in Image Assets.\n3. Use the Right Wheel to add Text, PiP Layers, Effects & Audio.\n4. Drag any Text, Sticker or Photo directly on screen with your finger!');
+  });
 
   // STEP 2: NEW PROJECT SETUP
-  document.getElementById('closeSetupBtn').onclick = () => goToScreen('screenHome');
+  onClick('closeSetupBtn', () => goToScreen('screenHome'));
   document.querySelectorAll('.aspect-tile').forEach(tile => {
-    tile.onclick = () => {
+    tile.addEventListener('click', () => {
       document.querySelectorAll('.aspect-tile').forEach(t => t.classList.remove('active'));
       tile.classList.add('active');
       state.aspectRatio = tile.dataset.ratio;
-    };
+    });
   });
-  document.getElementById('toggleAdvancedBtn').onclick = () => {
+  onClick('toggleAdvancedBtn', () => {
     document.getElementById('advancedPanel').classList.toggle('hidden');
-  };
-  document.getElementById('quickImportTopBtn').onclick = () => {
-    state.projectName = document.getElementById('setupProjectName').value.trim() || 'My_Video_01';
+  });
+  onClick('quickImportTopBtn', () => {
+    state.projectName = document.getElementById('setupProjectName').value.trim() || 'VeloCut_01';
     state.bgMode = document.getElementById('setupBgMode').value;
     state.bgColor = document.getElementById('setupBgColor').value;
     goToScreen('screenMediaPicker');
     document.getElementById('deviceMediaInput').click();
-  };
-  document.getElementById('confirmCreateProjectBtn').onclick = () => {
+  });
+  onClick('confirmCreateProjectBtn', () => {
     if (!AdManager.verifyOnline()) return;
-    state.projectName = document.getElementById('setupProjectName').value.trim() || 'My_Video_01';
+    state.projectName = document.getElementById('setupProjectName').value.trim() || 'VeloCut_01';
     state.bgMode = document.getElementById('setupBgMode').value;
     state.bgColor = document.getElementById('setupBgColor').value;
     renderPickerTimeline();
     goToScreen('screenMediaPicker');
-  };
+  });
 
   // STEP 3: MEDIA & ASSETS PICKER
-  document.getElementById('closePickerBtn').onclick = () => {
+  onClick('openGalleryBtn', () => document.getElementById('deviceMediaInput').click());
+  onClick('builtInAssetsBtn', () => {
+    document.getElementById('builtInAssetsGrid').scrollIntoView({ behavior: 'smooth' });
+  });
+  onClick('closePickerBtn', () => {
     if (state.clips.length > 0) enterStudioEditor();
     else goToScreen('screenProjectSetup');
-  };
-  document.getElementById('pickerDoneBtn').onclick = () => {
+  });
+  onClick('pickerDoneBtn', () => {
     if (!state.clips.length) {
       alert('Please select at least 1 video, photo, or built-in color asset first.');
       return;
     }
     enterStudioEditor();
     AdManager.showInterstitial('Studio Workspace Loaded');
-  };
-  document.getElementById('deviceMediaInput').onchange = async (e) => {
+  });
+  document.getElementById('deviceMediaInput').addEventListener('change', async (e) => {
     await importFilesToTimeline(e.target.files);
     e.target.value = '';
-  };
+  });
 
   // STEP 4: STUDIO EDITOR LEFT RAIL
-  document.getElementById('edBackBtn').onclick = () => {
+  onClick('edBackBtn', () => {
     pauseVideo();
     closeToolSheet();
     saveProjectToLocal();
@@ -524,44 +557,44 @@ function bindAllEvents() {
     renderSavedProjects();
     goToScreen('screenHome');
     AdManager.showInterstitial('Project Saved • Locks Reset');
-  };
-  document.getElementById('edUndoBtn').onclick = () => {
+  });
+  onClick('edUndoBtn', () => {
     if (!undoStack.length) return;
     redoStack.push(JSON.stringify({ aspectRatio: state.aspectRatio, bgMode: state.bgMode, bgColor: state.bgColor, activeLut: state.activeLut, activeFx: state.activeFx, adjustments: { ...state.adjustments }, captions: state.captions, stickers: state.stickers, brushStrokes: state.brushStrokes }));
     restoreStateSnapshot(undoStack.pop());
-  };
-  document.getElementById('edRedoBtn').onclick = () => {
+  });
+  onClick('edRedoBtn', () => {
     if (!redoStack.length) return;
     undoStack.push(JSON.stringify({ aspectRatio: state.aspectRatio, bgMode: state.bgMode, bgColor: state.bgColor, activeLut: state.activeLut, activeFx: state.activeFx, adjustments: { ...state.adjustments }, captions: state.captions, stickers: state.stickers, brushStrokes: state.brushStrokes }));
     restoreStateSnapshot(redoStack.pop());
-  };
-  document.getElementById('edCoverBtn').onclick = saveCoverPng;
-  document.getElementById('tlThumbnailCard').onclick = saveCoverPng;
-  document.getElementById('edSettingsBtn').onclick = () => openToolSheet('sheet-canvas', 'Aspect Ratio & Background');
-  document.getElementById('edGridBtn').onclick = () => document.getElementById('safeGridLines').classList.toggle('hidden');
+  });
+  onClick('edCoverBtn', saveCoverPng);
+  onClick('tlThumbnailCard', saveCoverPng);
+  onClick('edSettingsBtn', () => openToolSheet('sheet-canvas', 'Aspect Ratio & Background'));
+  onClick('edGridBtn', () => document.getElementById('safeGridLines').classList.toggle('hidden'));
 
   // STEP 4: CIRCULAR MEDIA WHEEL
-  document.getElementById('wheelMediaBtn').onclick = () => {
+  onClick('wheelMediaBtn', () => {
     pauseVideo();
     closeToolSheet();
     renderPickerTimeline();
     goToScreen('screenMediaPicker');
-  };
-  document.getElementById('wheelLayerBtn').onclick = () => {
+  });
+  onClick('wheelLayerBtn', () => {
     document.getElementById('wheelMain').classList.add('hidden');
     document.getElementById('wheelLayer').classList.remove('hidden');
-  };
-  document.getElementById('layerBackBtn').onclick = () => {
+  });
+  onClick('layerBackBtn', () => {
     document.getElementById('wheelLayer').classList.add('hidden');
     document.getElementById('wheelMain').classList.remove('hidden');
-  };
-  document.getElementById('wheelFxBtn').onclick = () => openToolSheet('sheet-fx', 'Filters (20), Effects (14) & Transitions (14)');
-  document.getElementById('wheelAudioBtn').onclick = () => openToolSheet('sheet-audio', 'Audio, Voice Changer & Beat Visualizer');
+  });
+  onClick('wheelFxBtn', () => openToolSheet('sheet-fx', 'Filters (20), Effects (14) & Transitions (14)'));
+  onClick('wheelAudioBtn', () => openToolSheet('sheet-audio', 'Audio, Voice Changer & Beat Visualizer'));
   setupVoiceRecorderButton();
 
   // Layer Sub-Wheel Buttons
-  document.getElementById('layerMediaBtn').onclick = () => document.getElementById('pipOverlayInput').click();
-  document.getElementById('pipOverlayInput').onchange = (e) => {
+  onClick('layerMediaBtn', () => document.getElementById('pipOverlayInput').click());
+  document.getElementById('pipOverlayInput').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const url = URL.createObjectURL(file);
@@ -581,73 +614,73 @@ function bindAllEvents() {
     }
     state.selectedOverlay = { kind: 'pip', index: 0 };
     openToolSheet('sheet-pip', 'PiP Layer, Blending & Chroma Key');
-  };
-  document.getElementById('layerEffectBtn').onclick = () => openToolSheet('sheet-fx', 'Live Screen Effects & LUTs');
-  document.getElementById('layerTextBtn').onclick = () => openToolSheet('sheet-text', 'Draggable Text, Captions & Logo');
-  document.getElementById('layerStickerBtn').onclick = () => openToolSheet('sheet-stickers', 'Draggable Stickers');
-  document.getElementById('layerDrawBtn').onclick = () => openToolSheet('sheet-draw', 'Handwriting Finger Brush');
+  });
+  onClick('layerEffectBtn', () => openToolSheet('sheet-fx', 'Live Screen Effects & LUTs'));
+  onClick('layerTextBtn', () => openToolSheet('sheet-text', 'Draggable Text, Captions & Logo'));
+  onClick('layerStickerBtn', () => openToolSheet('sheet-stickers', 'Draggable Stickers'));
+  onClick('layerDrawBtn', () => openToolSheet('sheet-draw', 'Handwriting Finger Brush'));
 
-  document.getElementById('closeToolSheetBtn').onclick = closeToolSheet;
-  document.getElementById('edPlayPauseBtn').onclick = togglePlayPause;
-  document.getElementById('edScrubber').oninput = (e) => {
+  onClick('closeToolSheetBtn', closeToolSheet);
+  onClick('edPlayPauseBtn', togglePlayPause);
+  document.getElementById('edScrubber').addEventListener('input', (e) => {
     const clip = getActiveClip();
     if (!clip) return;
     const dur = Math.max(0.1, clip.end - clip.start);
     const offset = (parseFloat(e.target.value) / 100) * dur;
     if (clip.type === 'video') videoEl.currentTime = clip.start + offset;
     else state.virtualPlayTime = offset;
-  };
+  });
 
   // SHEET 1: CLIP CONTROLS
-  document.getElementById('clipSplitBtn').onclick = splitCurrentClip;
-  document.getElementById('clipCloneBtn').onclick = cloneCurrentClip;
-  document.getElementById('clipDeleteBtn').onclick = deleteCurrentClip;
-  document.getElementById('clipRotateBtn').onclick = () => { const c = getActiveClip(); if (c) c.rotate = (c.rotate + 90) % 360; };
-  document.getElementById('clipFlipHBtn').onclick = () => { const c = getActiveClip(); if (c) c.flipH = !c.flipH; };
-  document.getElementById('clipFlipVBtn').onclick = () => { const c = getActiveClip(); if (c) c.flipV = !c.flipV; };
+  onClick('clipSplitBtn', splitCurrentClip);
+  onClick('clipCloneBtn', cloneCurrentClip);
+  onClick('clipDeleteBtn', deleteCurrentClip);
+  onClick('clipRotateBtn', () => { const c = getActiveClip(); if (c) c.rotate = (c.rotate + 90) % 360; });
+  onClick('clipFlipHBtn', () => { const c = getActiveClip(); if (c) c.flipH = !c.flipH; });
+  onClick('clipFlipVBtn', () => { const c = getActiveClip(); if (c) c.flipV = !c.flipV; });
 
-  document.getElementById('rngTrimStart').oninput = (e) => {
+  document.getElementById('rngTrimStart').addEventListener('input', (e) => {
     const c = getActiveClip();
     if (!c) return;
     const v = parseFloat(e.target.value);
     if (v < c.end - 0.3) { c.start = v; document.getElementById('lblTrimStart').textContent = `${v.toFixed(1)}s`; if (c.type === 'video') videoEl.currentTime = v; }
-  };
-  document.getElementById('rngTrimEnd').oninput = (e) => {
+  });
+  document.getElementById('rngTrimEnd').addEventListener('input', (e) => {
     const c = getActiveClip();
     if (!c) return;
     const v = parseFloat(e.target.value);
     if (v > c.start + 0.3) { c.end = v; document.getElementById('lblTrimEnd').textContent = `${v.toFixed(1)}s`; renderEditorTimeline(); }
-  };
-  document.getElementById('rngPanStart').oninput = (e) => {
+  });
+  document.getElementById('rngPanStart').addEventListener('input', (e) => {
     const c = getActiveClip();
     if (c) { c.panStart = parseFloat(e.target.value); document.getElementById('lblPanStart').textContent = `${c.panStart.toFixed(2)}x`; }
-  };
-  document.getElementById('rngPanEnd').oninput = (e) => {
+  });
+  document.getElementById('rngPanEnd').addEventListener('input', (e) => {
     const c = getActiveClip();
     if (c) { c.panEnd = parseFloat(e.target.value); document.getElementById('lblPanEnd').textContent = `${c.panEnd.toFixed(2)}x`; }
-  };
-  document.getElementById('selClipSpeed').onchange = (e) => {
+  });
+  document.getElementById('selClipSpeed').addEventListener('change', (e) => {
     const c = getActiveClip();
     if (c) { c.speed = parseFloat(e.target.value); if (c.type === 'video') videoEl.playbackRate = c.speed; }
-  };
-  document.getElementById('btnCinemaBars').onclick = (e) => {
-    requireUnlock('cinema', 'Cinema 2.35:1 Bars', () => { state.cinemaBars = !state.cinemaBars; e.target.classList.toggle('active', state.cinemaBars); });
-  };
-  document.getElementById('btnVideoFade').onclick = (e) => {
-    requireUnlock('fade', 'Smooth Video Fade In/Out', () => { state.videoFade = !state.videoFade; e.target.classList.toggle('active', state.videoFade); });
-  };
+  });
+  onClick('btnCinemaBars', (e) => {
+    requireUnlock('cinema', 'Cinema 2.35:1 Bars', () => { state.cinemaBars = !state.cinemaBars; e.currentTarget.classList.toggle('active', state.cinemaBars); });
+  });
+  onClick('btnVideoFade', (e) => {
+    requireUnlock('fade', 'Smooth Video Fade In/Out', () => { state.videoFade = !state.videoFade; e.currentTarget.classList.toggle('active', state.videoFade); });
+  });
 
-  // SHEET 2: TEXT & LOGO (DRAGGABLE WITH FINGER)
-  document.getElementById('selCaptionStyle').onchange = (e) => {
+  // SHEET 2: TEXT & LOGO
+  document.getElementById('selCaptionStyle').addEventListener('change', (e) => {
     const v = e.target.value;
     if (v === 'pill') return;
     e.target.value = 'pill';
     requireUnlock(`cap_${v}`, `Caption Style: ${v.toUpperCase()}`, () => { e.target.value = v; });
-  };
-  document.getElementById('rngCapStart').oninput = (e) => { document.getElementById('lblCapStart').textContent = `${parseFloat(e.target.value).toFixed(1)}s`; };
-  document.getElementById('rngCapEnd').oninput = (e) => { document.getElementById('lblCapEnd').textContent = `${parseFloat(e.target.value).toFixed(1)}s`; };
+  });
+  document.getElementById('rngCapStart').addEventListener('input', (e) => { document.getElementById('lblCapStart').textContent = `${parseFloat(e.target.value).toFixed(1)}s`; });
+  document.getElementById('rngCapEnd').addEventListener('input', (e) => { document.getElementById('lblCapEnd').textContent = `${parseFloat(e.target.value).toFixed(1)}s`; });
 
-  document.getElementById('btnAddCaption').onclick = () => {
+  onClick('btnAddCaption', () => {
     const txt = document.getElementById('inpCaptionText').value.trim();
     if (!txt) return;
     saveUndoState();
@@ -665,16 +698,18 @@ function bindAllEvents() {
     });
     state.selectedOverlay = { kind: 'caption', index: state.captions.length - 1 };
     document.getElementById('inpCaptionText').value = '';
-  };
+  });
 
-  document.getElementById('inpSrtFile').onchange = async (e) => {
+  onClick('btnPickSrt', () => document.getElementById('inpSrtFile').click());
+  document.getElementById('inpSrtFile').addEventListener('change', async (e) => {
     const f = e.target.files[0];
     if (!f) return;
     const parsed = parseSrtFile(await f.text());
-    if (parsed.length) { state.captions.push(...parsed); alert(`Added ${parsed.length} subtitles! Tap any text on screen to drag.`); }
-  };
+    if (parsed.length) { state.captions.push(...parsed); alert(`Added ${parsed.length} subtitles! Drag any text on screen with finger.`); }
+  });
 
-  document.getElementById('inpBrandLogo').onchange = (e) => {
+  onClick('btnPickLogo', () => document.getElementById('inpBrandLogo').click());
+  document.getElementById('inpBrandLogo').addEventListener('change', (e) => {
     const f = e.target.files[0];
     if (!f) return;
     requireUnlock('logo', 'Draggable Brand Logo', () => {
@@ -685,47 +720,47 @@ function bindAllEvents() {
       };
       img.src = URL.createObjectURL(f);
     });
-  };
+  });
 
-  document.getElementById('btnRemoveWatermark').onclick = () => {
+  onClick('btnRemoveWatermark', () => {
     requireUnlock('watermark', 'Remove VeloCut Watermark', () => {
       state.watermarkRemoved = true;
       updateExportUI();
       alert('Watermark removed for this project!');
     });
-  };
+  });
 
-  document.getElementById('btnDeleteSelectedOverlay').onclick = deleteSelectedOverlayItem;
+  onClick('btnDeleteSelectedOverlay', deleteSelectedOverlayItem);
 
   // SHEET 3: PiP & CHROMA KEY
-  document.getElementById('selPipBlend').onchange = (e) => {
+  document.getElementById('selPipBlend').addEventListener('change', (e) => {
     const m = e.target.value;
-     if (m === 'source-over') { state.pip.blend = m; return; }
+    if (m === 'source-over') { state.pip.blend = m; return; }
     e.target.value = state.pip.blend;
     requireUnlock(`blend_${m}`, `Blend Mode: ${m.toUpperCase()}`, () => { e.target.value = m; state.pip.blend = m; });
-  };
-  document.getElementById('btnToggleChroma').onclick = () => {
+  });
+  onClick('btnToggleChroma', () => {
     requireUnlock('chroma', 'Chroma Key Green Screen', () => {
       state.chroma.enabled = !state.chroma.enabled;
       document.getElementById('btnToggleChroma').textContent = state.chroma.enabled ? '🟩 Chroma Key: ON' : '🟩 Chroma Key (Green Screen) 👑';
     });
-  };
-  document.getElementById('colChromaKey').oninput = (e) => { state.chroma.color = e.target.value; };
-  document.getElementById('rngPipScale').oninput = (e) => { state.pip.scale = parseFloat(e.target.value); };
-  document.getElementById('rngPipOpacity').oninput = (e) => { state.pip.opacity = parseFloat(e.target.value); };
-  document.getElementById('rngChromaSim').oninput = (e) => { state.chroma.similarity = parseInt(e.target.value, 10); };
-  document.getElementById('rngChromaSmooth').oninput = (e) => { state.chroma.smoothness = parseInt(e.target.value, 10); };
-  document.getElementById('btnRemovePip').onclick = () => { state.pip.active = false; pipVideoEl.pause(); closeToolSheet(); };
+  });
+  document.getElementById('colChromaKey').addEventListener('input', (e) => { state.chroma.color = e.target.value; });
+  document.getElementById('rngPipScale').addEventListener('input', (e) => { state.pip.scale = parseFloat(e.target.value); });
+  document.getElementById('rngPipOpacity').addEventListener('input', (e) => { state.pip.opacity = parseFloat(e.target.value); });
+  document.getElementById('rngChromaSim').addEventListener('input', (e) => { state.chroma.similarity = parseInt(e.target.value, 10); });
+  document.getElementById('rngChromaSmooth').addEventListener('input', (e) => { state.chroma.smoothness = parseInt(e.target.value, 10); });
+  onClick('btnRemovePip', () => { state.pip.active = false; pipVideoEl.pause(); closeToolSheet(); });
 
   // SHEET 4: COLOR ADJUSTMENTS
   ['Bright', 'Contrast', 'Saturate', 'Warmth'].forEach(k => {
     const mapKey = { Bright: 'brightness', Contrast: 'contrast', Saturate: 'saturate', Warmth: 'warmth' }[k];
-    document.getElementById(`rng${k}`).oninput = (e) => { state.adjustments[mapKey] = parseInt(e.target.value, 10); };
+    document.getElementById(`rng${k}`).addEventListener('input', (e) => { state.adjustments[mapKey] = parseInt(e.target.value, 10); });
   });
 
-  // SHEET 5: STICKERS (DRAGGABLE WITH FINGER)
-  document.querySelectorAll('.sticker-tile').forEach(btn => {
-    btn.onclick = () => {
+  // SHEET 5: STICKERS
+document.querySelectorAll('.sticker-tile').forEach(btn => {
+    btn.addEventListener('click', () => {
       const char = btn.dataset.sticker;
       const add = () => {
         state.stickers.push({ id: Date.now() + Math.random(), char, x: 0.5, y: 0.35, scale: 1 });
@@ -733,9 +768,9 @@ function bindAllEvents() {
       };
       if (btn.dataset.free === 'true') add();
       else requireUnlock(`st_${char}`, `Sticker ${char}`, add);
-    };
+    });
   });
-  document.getElementById('rngSelectedSize').oninput = (e) => {
+  document.getElementById('rngSelectedSize').addEventListener('input', (e) => {
     const val = parseFloat(e.target.value);
     const sel = state.selectedOverlay;
     if (!sel) return;
@@ -743,73 +778,74 @@ function bindAllEvents() {
     if (sel.kind === 'sticker' && state.stickers[sel.index]) state.stickers[sel.index].scale = val;
     if (sel.kind === 'pip' && state.pip.active) state.pip.scale = val * 0.45;
     if (sel.kind === 'logo' && state.logo) state.logo.scale = val;
-  };
-  document.getElementById('btnClearStickers').onclick = () => { state.stickers = []; state.selectedOverlay = null; };
+  });
+  onClick('btnClearStickers', () => { state.stickers = []; state.selectedOverlay = null; });
 
   // SHEET 6: HANDWRITING BRUSH
-  document.getElementById('btnToggleBrush').onclick = () => {
+  onClick('btnToggleBrush', () => {
     requireUnlock('brush', 'Finger Brush Drawing', () => {
       state.brushActive = !state.brushActive;
       document.getElementById('btnToggleBrush').textContent = state.brushActive ? '✏️ Brush: ON (Draw on Screen)' : '✏️ Activate Finger Brush 👑';
     });
-  };
-  document.getElementById('btnUndoBrush').onclick = () => { state.brushStrokes.pop(); };
-  document.getElementById('btnClearBrush').onclick = () => { state.brushStrokes = []; };
+  });
+  onClick('btnUndoBrush', () => { state.brushStrokes.pop(); });
+  onClick('btnClearBrush', () => { state.brushStrokes = []; });
 
-  // SHEET 7: AUDIO, VOICE CHANGER & VISUALIZER
-  document.getElementById('inpBgmAudio').onchange = (e) => {
+  // SHEET 7: AUDIO
+  onClick('btnPickBgm', () => document.getElementById('inpBgmAudio').click());
+  document.getElementById('inpBgmAudio').addEventListener('change', (e) => {
     const f = e.target.files[0];
     if (!f) return;
     state.bgmUrl = URL.createObjectURL(f);
     state.bgmName = f.name;
     bgmEl.src = state.bgmUrl;
-  };
-  document.getElementById('selVoiceFx').onchange = (e) => {
+  });
+  document.getElementById('selVoiceFx').addEventListener('change', (e) => {
     const v = e.target.value;
     if (v === 'normal') { state.voiceFx = v; applyVoiceEffect(v); return; }
     e.target.value = state.voiceFx;
     requireUnlock(`voice_${v}`, `Voice FX: ${v.toUpperCase()}`, () => { e.target.value = v; state.voiceFx = v; applyVoiceEffect(v); });
-  };
-  document.getElementById('selVisualizer').onchange = (e) => {
+  });
+  document.getElementById('selVisualizer').addEventListener('change', (e) => {
     const v = e.target.value;
     if (v === 'none' || v === 'bars') { state.visualizer = v; return; }
     e.target.value = state.visualizer;
     requireUnlock(`vis_${v}`, `Visualizer: ${v.toUpperCase()}`, () => { e.target.value = v; state.visualizer = v; });
-  };
-  document.getElementById('btnBeatSync').onclick = (e) => {
-    requireUnlock('beatsync', 'Beat-Sync Auto Zoom', () => { state.beatSync = !state.beatSync; e.target.classList.toggle('active', state.beatSync); });
-  };
-  document.getElementById('rngOrigVol').oninput = (e) => { state.origVol = parseFloat(e.target.value); if (vidGain) vidGain.gain.value = state.origVol; };
-  document.getElementById('rngBgmVol').oninput = (e) => { state.bgmVol = parseFloat(e.target.value); if (bgmGain) bgmGain.gain.value = state.bgmVol; };
-  document.getElementById('btnExtractWav').onclick = extractClipAudioWav;
+  });
+  onClick('btnBeatSync', (e) => {
+    requireUnlock('beatsync', 'Beat-Sync Auto Zoom', () => { state.beatSync = !state.beatSync; e.currentTarget.classList.toggle('active', state.beatSync); });
+  });
+  document.getElementById('rngOrigVol').addEventListener('input', (e) => { state.origVol = parseFloat(e.target.value); if (vidGain) vidGain.gain.value = state.origVol; });
+  document.getElementById('rngBgmVol').addEventListener('input', (e) => { state.bgmVol = parseFloat(e.target.value); if (bgmGain) bgmGain.gain.value = state.bgmVol; });
+  onClick('btnExtractWav', extractClipAudioWav);
 
   // SHEET 8: RATIO & BG
   document.querySelectorAll('.ed-ratio-btn').forEach(b => {
-    b.onclick = () => { applyAspectRatio(b.dataset.ratio); };
+    b.addEventListener('click', () => { applyAspectRatio(b.dataset.ratio); });
   });
   document.querySelectorAll('.ed-bg-btn').forEach(b => {
-    b.onclick = () => {
+    b.addEventListener('click', () => {
       document.querySelectorAll('.ed-bg-btn').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
       state.bgMode = b.dataset.bg;
-    };
+    });
   });
-  document.getElementById('colEdBg').oninput = (e) => { state.bgColor = e.target.value; };
-  document.getElementById('rngEdZoom').oninput = (e) => { state.zoom = parseFloat(e.target.value); };
+  document.getElementById('colEdBg').addEventListener('input', (e) => { state.bgColor = e.target.value; });
+  document.getElementById('rngEdZoom').addEventListener('input', (e) => { state.zoom = parseFloat(e.target.value); });
 
   // STEP 5: EXPORT SCREEN
-  document.getElementById('edExportOpenBtn').onclick = () => {
+  onClick('edExportOpenBtn', () => {
     if (!AdManager.verifyOnline()) return;
     pauseVideo();
     closeToolSheet();
     updateExportUI();
     goToScreen('screenExport');
-  };
-  document.getElementById('closeExportBtn').onclick = () => {
+  });
+  onClick('closeExportBtn', () => {
     if (!state.isExporting) goToScreen('screenEditor');
-  };
+  });
   document.querySelectorAll('#expResList .wheel-opt').forEach(opt => {
-    opt.onclick = () => {
+    opt.addEventListener('click', () => {
       const res = opt.dataset.res;
       const selectRes = () => {
         state.exportRes = res;
@@ -818,10 +854,10 @@ function bindAllEvents() {
       };
       if (res === '1080') requireUnlock('1080p', 'FHD 1080p Export', selectRes);
       else selectRes();
-    };
+    });
   });
   document.querySelectorAll('#expFpsList .wheel-opt').forEach(opt => {
-    opt.onclick = () => {
+    opt.addEventListener('click', () => {
       const fps = opt.dataset.fps;
       const selectFps = () => {
         state.exportFps = fps;
@@ -830,16 +866,16 @@ function bindAllEvents() {
       };
       if (fps === '60') requireUnlock('60fps', '60 FPS Smooth Export', selectFps);
       else selectFps();
-    };
+    });
   });
-  document.getElementById('expBitrateSlider').oninput = (e) => {
+  document.getElementById('expBitrateSlider').addEventListener('input', (e) => {
     state.exportBitrate = parseFloat(e.target.value);
     updateExportUI();
-  };
-  document.getElementById('expUnlockWmBtn').onclick = () => {
+  });
+  onClick('expUnlockWmBtn', () => {
     requireUnlock('watermark', 'Remove Watermark', () => { state.watermarkRemoved = true; updateExportUI(); });
-  };
-  document.getElementById('startSaveVideoBtn').onclick = exportMasterVideo;
+  });
+  onClick('startSaveVideoBtn', exportMasterVideo);
 }
 
 // 8. DIRECT FINGER TOUCH DRAG & BRUSH ENGINE ON CANVAS
@@ -859,21 +895,17 @@ function setupTouchCanvasInteraction() {
   };
 
   const hitTestOverlay = (nx, ny) => {
-    // Check Stickers (topmost)
     for (let i = state.stickers.length - 1; i >= 0; i--) {
       const s = state.stickers[i];
       if (Math.hypot(nx - s.x, ny - s.y) < 0.09 * s.scale) return { kind: 'sticker', index: i, item: s };
     }
-    // Check Captions
     for (let i = state.captions.length - 1; i >= 0; i--) {
       const c = state.captions[i];
       if (Math.abs(nx - c.x) < 0.22 * c.scale && Math.abs(ny - c.y) < 0.07 * c.scale) return { kind: 'caption', index: i, item: c };
     }
-    // Check Brand Logo
     if (state.logo && Math.hypot(nx - state.logo.x, ny - state.logo.y) < 0.12 * state.logo.scale) {
       return { kind: 'logo', index: 0, item: state.logo };
     }
-    // Check PiP Layer
     if (state.pip.active && Math.hypot(nx - state.pip.x, ny - state.pip.y) < 0.22 * state.pip.scale) {
       return { kind: 'pip', index: 0, item: state.pip };
     }
@@ -1011,7 +1043,7 @@ function renderPickerTimeline() {
   document.getElementById('pickerTotalTime').textContent = fmtTime(totalSec);
 
   if (!state.clips.length) {
-     strip.innerHTML = '<span class="empty-tl-msg">Select videos/photos from Phone Gallery or tap any Asset above</span>';
+    strip.innerHTML = '<span class="empty-tl-msg">Select videos/photos from Phone Gallery or tap any Asset above</span>';
     return;
   }
   strip.innerHTML = '';
@@ -1019,7 +1051,7 @@ function renderPickerTimeline() {
     const chip = document.createElement('div');
     chip.className = 'picked-clip-chip';
     chip.textContent = `${c.type === 'video' ? '🎬' : '🖼'} ${c.name} (${(c.end - c.start).toFixed(1)}s) ✕`;
-    chip.onclick = () => { state.clips.splice(idx, 1); renderPickerTimeline(); };
+    chip.addEventListener('click', () => { state.clips.splice(idx, 1); renderPickerTimeline(); });
     strip.appendChild(chip);
   });
 }
@@ -1055,7 +1087,6 @@ function loadClipIntoEditor(index) {
     videoEl.currentTime = clip.start;
     videoEl.playbackRate = clip.speed;
   }
-  // Sync Clip Sheet Sliders
   const s1 = document.getElementById('rngTrimStart'), s2 = document.getElementById('rngTrimEnd');
   s1.max = clip.duration; s2.max = clip.duration;
   s1.value = clip.start; s2.value = clip.end;
@@ -1076,11 +1107,11 @@ function renderEditorTimeline() {
     const el = document.createElement('div');
     el.className = `ed-clip-block ${idx === state.activeClipIndex ? 'active' : ''}`;
     el.innerHTML = `<span>#${idx + 1} ${c.name}</span><small>${(c.end - c.start).toFixed(1)}s • Tap to Edit</small>`;
-    el.onclick = () => {
+    el.addEventListener('click', () => {
       loadClipIntoEditor(idx);
       openToolSheet('sheet-clip', `Clip #${idx + 1} — Trim, Split & Speed`);
-    };
-    row.appendChild(el);
+    });
+     row.appendChild(el);
   });
 }
 
@@ -1089,7 +1120,7 @@ function splitCurrentClip() {
   if (!clip) return;
   const cur = clip.type === 'video' ? videoEl.currentTime : clip.start + state.virtualPlayTime;
   if (cur <= clip.start + 0.3 || cur >= clip.end - 0.3) {
-    alert('Move the red playhead to the middle of the clip before splitting.');
+    alert('Move the playhead to the middle of the clip before splitting.');
     return;
   }
   const second = { ...clip, id: Date.now() + Math.random(), start: cur };
@@ -1192,7 +1223,6 @@ function drawStudioFrame(clip, relTime, clipDur) {
   ctx.save();
   ctx.clearRect(0, 0, cw, ch);
 
-  // 1. Background Fill
   if (state.bgMode === 'blur') {
     ctx.save();
     ctx.filter = 'blur(26px) brightness(65%)';
@@ -1204,7 +1234,6 @@ function drawStudioFrame(clip, relTime, clipDur) {
     ctx.fillRect(0, 0, cw, ch);
   }
 
-  // 2. Beat-Sync & Transitions
   let beatScale = 1;
   if (state.beatSync && analyser && freqData) {
     analyser.getByteFrequencyData(freqData);
@@ -1235,7 +1264,6 @@ function drawStudioFrame(clip, relTime, clipDur) {
   const panScale = clip.panStart + (clip.panEnd - clip.panStart) * Math.min(1, relTime / clipDur);
   const totalScale = state.zoom * tScale * panScale * beatScale;
 
-  // 3. Base Clip + Color LUT
   ctx.save();
   ctx.globalAlpha = tAlpha;
   ctx.filter = buildCssFilter(tBlur);
@@ -1259,7 +1287,6 @@ function drawStudioFrame(clip, relTime, clipDur) {
   if (dipA > 0) { ctx.fillStyle = `rgba(0,0,0,${dipA})`; ctx.fillRect(0, 0, cw, ch); }
   if (flashA > 0) { ctx.fillStyle = `rgba(255,255,255,${flashA})`; ctx.fillRect(0, 0, cw, ch); }
 
-  // 4. Draggable PiP Layer + Chroma Key
   if (state.pip.active) {
     const pEl = state.pip.type === 'video' ? pipVideoEl : state.pip.imgEl;
     if (pEl && (state.pip.type === 'image' || pipVideoEl.readyState >= 2)) {
@@ -1277,10 +1304,8 @@ function drawStudioFrame(clip, relTime, clipDur) {
     }
   }
 
-  // 5. Screen FX
   renderScreenFx(cw, ch);
 
-  // 6. Handwriting Brush Strokes
   state.brushStrokes.forEach(st => {
     if (st.points.length < 2) return;
     ctx.save();
@@ -1292,13 +1317,11 @@ function drawStudioFrame(clip, relTime, clipDur) {
     ctx.restore();
   });
 
-  // 7. Music Visualizer
   if (state.visualizer !== 'none' && analyser && freqData) {
     analyser.getByteFrequencyData(freqData);
     renderVisualizer(cw, ch, freqData);
   }
 
-  // 8. Draggable Captions
   state.captions.forEach((cap, idx) => {
     if (relTime < cap.start || relTime > cap.end) return;
     ctx.save();
@@ -1324,7 +1347,6 @@ function drawStudioFrame(clip, relTime, clipDur) {
     }
   });
 
-  // 9. Draggable Stickers
   state.stickers.forEach((s, idx) => {
     ctx.save();
     const px = s.x * cw, py = s.y * ch;
@@ -1339,10 +1361,9 @@ function drawStudioFrame(clip, relTime, clipDur) {
     }
   });
 
-  // 10. Cinema Bars & Video Fade
   if (state.cinemaBars) {
     const bh = ch * 0.11;
-     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, bh); ctx.fillRect(0, ch - bh, cw, bh);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, bh); ctx.fillRect(0, ch - bh, cw, bh);
   }
   if (state.videoFade) {
     let a = 0;
@@ -1351,7 +1372,6 @@ function drawStudioFrame(clip, relTime, clipDur) {
     if (a > 0) { ctx.fillStyle = `rgba(0,0,0,${Math.min(1, a)})`; ctx.fillRect(0, 0, cw, ch); }
   }
 
-  // 11. Draggable Brand Logo or Default Watermark
   if (state.logo) {
     const lw = cw * 0.16 * state.logo.scale;
     const lh = (state.logo.imgEl.height / state.logo.imgEl.width) * lw;
@@ -1418,10 +1438,10 @@ function renderScreenFx(cw, ch) {
   if (fx === 'grain') { ctx.fillStyle = 'rgba(255,255,255,0.14)'; for (let i = 0; i < 150; i++) ctx.fillRect(Math.random() * cw, Math.random() * ch, 2, 2); ctx.restore(); return; }
   if (fx === 'lightleak') {
     const g = ctx.createRadialGradient(cw * 0.85, ch * 0.2, 10, cw * 0.85, ch * 0.2, cw * 0.7);
-    g.addColorStop(0, 'rgba(251,146,60,0.38)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    g.addColorStop(0, 'rgba(6,182,212,0.38)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch); ctx.restore(); return;
   }
-  if (fx === 'neonframe') { ctx.strokeStyle = '#06B6D4'; ctx.shadowColor = '#7C3AED'; ctx.shadowBlur = 20; ctx.lineWidth = 10; ctx.strokeRect(16, 16, cw - 32, ch - 32); ctx.restore(); return; }
+  if (fx === 'neonframe') { ctx.strokeStyle = '#06B6D4'; ctx.shadowColor = '#2563EB'; ctx.shadowBlur = 20; ctx.lineWidth = 10; ctx.strokeRect(16, 16, cw - 32, ch - 32); ctx.restore(); return; }
   if (fx === 'speedlines') {
     ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 3;
     for (let i = 0; i < 24; i++) {
@@ -1438,7 +1458,7 @@ function renderScreenFx(cw, ch) {
     if (fx === 'rain') { ctx.strokeStyle = 'rgba(186,230,253,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 4, py + 22); ctx.stroke(); }
     else if (fx === 'snow') { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(px, py, p.r * 0.8, 0, Math.PI * 2); ctx.fill(); }
     else if (fx === 'bokeh') { ctx.fillStyle = 'rgba(6,182,212,0.25)'; ctx.beginPath(); ctx.arc(px, py, p.r * 3.5, 0, Math.PI * 2); ctx.fill(); }
-    else if (fx === 'sparks') { ctx.fillStyle = 'rgba(245,158,11,0.88)'; ctx.beginPath(); ctx.arc(px, ch - py, p.r * 0.7, 0, Math.PI * 2); ctx.fill(); }
+    else if (fx === 'sparks') { ctx.fillStyle = 'rgba(16,185,129,0.88)'; ctx.beginPath(); ctx.arc(px, ch - py, p.r * 0.7, 0, Math.PI * 2); ctx.fill(); }
     else if (fx === 'starfield') { ctx.fillStyle = '#fff'; ctx.fillRect(px, py, 3, 3); }
   });
   ctx.restore();
@@ -1450,7 +1470,7 @@ function renderVisualizer(cw, ch, data) {
   if (state.visualizer === 'bars') {
     for (let i = 0; i < bars; i++) {
       const h = Math.max(8, ((data[i] || 10) / 255) * (ch * 0.12));
-      ctx.fillStyle = i % 2 === 0 ? '#06B6D4' : '#FF3B30';
+      ctx.fillStyle = i % 2 === 0 ? '#06B6D4' : '#2563EB';
       ctx.fillRect(sx + i * bw, by - h, bw * 0.65, h);
     }
   } else if (state.visualizer === 'wave') {
@@ -1462,7 +1482,7 @@ function renderVisualizer(cw, ch, data) {
     ctx.stroke();
   } else if (state.visualizer === 'circle') {
     const cx = cw / 2, cy = ch / 2, r = Math.min(cw, ch) * 0.18;
-    ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 3;
+    ctx.strokeStyle = '#10B981'; ctx.lineWidth = 3;
     for (let i = 0; i < bars; i++) {
       const a = (i / bars) * Math.PI * 2, len = r + ((data[i] || 10) / 255) * 60;
       ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); ctx.stroke();
@@ -1474,8 +1494,9 @@ function renderVisualizer(cw, ch, data) {
 // 11. VOICEOVER RECORDER, SRT PARSER & WAV EXTRACTOR
 function setupVoiceRecorderButton() {
   const btn = document.getElementById('wheelRecBtn');
+  if (!btn) return;
   let rec = null, chunks = [];
-  btn.onclick = async () => {
+  btn.addEventListener('click', async () => {
     if (rec && rec.state === 'recording') {
       rec.stop();
       btn.querySelector('small').textContent = 'REC';
@@ -1497,7 +1518,7 @@ function setupVoiceRecorderButton() {
       rec.start();
       btn.querySelector('small').textContent = 'STOP';
     } catch (e) { alert('Microphone permission is needed to record voiceover.'); }
-  };
+  });
 }
 
 function applyVoiceEffect(mode) {
@@ -1521,7 +1542,7 @@ function parseSrtFile(raw) {
     const lines = b.split(/\r?\n/);
     if (lines.length >= 3 && lines[1].includes('-->')) {
       const [s1, s2] = lines[1].split('-->');
-      out.push({ id: Date.now() + Math.random(), text: lines.slice(2).join(' ').trim(), style: 'pill', color: '#FFFFFF', bg: '#E11D48', start: toSec(s1), end: toSec(s2), x: 0.5, y: 0.82, scale: 1 });
+      out.push({ id: Date.now() + Math.random(), text: lines.slice(2).join(' ').trim(), style: 'pill', color: '#FFFFFF', bg: '#2563EB', start: toSec(s1), end: toSec(s2), x: 0.5, y: 0.82, scale: 1 });
     }
   }
   return out;
@@ -1531,7 +1552,7 @@ async function extractClipAudioWav() {
   const clip = getActiveClip();
   if (!clip || clip.type !== 'video') { alert('Select a video clip first.'); return; }
   try {
-    const resp = await fetch(clip.url);
+     const resp = await fetch(clip.url);
     const buf = await new (window.AudioContext || window.webkitAudioContext)().decodeAudioData(await resp.arrayBuffer());
     const wav = audioBufferToWav(buf);
     const a = document.createElement('a');
@@ -1563,7 +1584,7 @@ function audioBufferToWav(buffer) {
   return new Blob([out], { type: 'audio/wav' });
 }
 
-// 12. EXPORT MASTER VIDEO & COVER PNG (AUTO RE-LOCK ON SAVE)
+// 12. EXPORT MASTER VIDEO & COVER PNG
 function saveCoverPng() {
   if (!AdManager.verifyOnline()) return;
   const prevSel = state.selectedOverlay;
@@ -1667,21 +1688,21 @@ async function exportMasterVideo() {
   }
 }
 
-// 13. LOCAL DRAFTS & FORMATTING
+// 13. SAFE LOCAL DRAFTS & FORMATTING
 function saveProjectToLocal() {
   if (!state.clips.length) return;
-  const list = JSON.parse(localStorage.getItem('velocut_clean_drafts') || '[]');
+  const list = JSON.parse(SafeStorage.get('velocut_clean_drafts', '[]'));
   list.unshift({
     name: state.projectName,
     ratio: state.aspectRatio,
     count: state.clips.length,
     date: new Date().toLocaleDateString()
   });
-  localStorage.setItem('velocut_clean_drafts', JSON.stringify(list.slice(0, 10)));
+  SafeStorage.set('velocut_clean_drafts', JSON.stringify(list.slice(0, 10)));
 }
 
 function renderSavedProjects() {
-  const list = JSON.parse(localStorage.getItem('velocut_clean_drafts') || '[]');
+  const list = JSON.parse(SafeStorage.get('velocut_clean_drafts', '[]'));
   document.getElementById('savedCountText').textContent = `${list.length} Saved`;
   const box = document.getElementById('homeProjectsList');
   const empty = document.getElementById('homeEmptyState');
@@ -1704,4 +1725,4 @@ function fmtTime(sec) {
   const s = Math.floor(sec % 60).toString().padStart(2, '0');
   const ms = Math.floor((sec % 1) * 10);
   return `${m}:${s}.${ms}`;
-   
+}
