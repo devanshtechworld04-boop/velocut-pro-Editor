@@ -3,478 +3,365 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#111214" />
-  <title>VeloCut VN Studio — Pro Video Editor</title>
+  <meta name="theme-color" content="#0A0D12" />
+  <title>VeloCut Pro Editor</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@600;700&family=Oswald:wght@600;700&family=Pacifico&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Ramabhadra&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ==================== SCREEN 1: VN HOME CREATE HUB ==================== -->
-  <div id="vnHomeScreen" class="screen active">
-    <header class="vn-home-top">
-      <button type="button" id="vnHomeInfoBtn" class="vn-icon-circle">?</button>
-      <span class="vn-brand-label">VeloCut Studio</span>
-      <span class="vn-ad-status-pill">AD-READY</span>
+  <!-- ==================== SCREEN 1: CLEAN PRO DASHBOARD ==================== -->
+  <div id="screenDashboard" class="screen active">
+    <header class="pro-topbar">
+      <div class="brand-group">
+        <div class="brand-logo-box">▶</div>
+        <div>
+          <h1>VeloCut Pro Editor</h1>
+          <span class="brand-sub">Offline 60FPS Mobile Studio</span>
+        </div>
+      </div>
+      <button type="button" id="openGuideBtn" class="guide-pill-btn">? Guide</button>
     </header>
 
-    <main class="vn-home-scroll">
-      <button type="button" id="vnNewVideoBtn" class="vn-new-video-hero">
-        <div class="vn-scissors-icon">✂️</div>
-        <span class="vn-hero-title">New Video</span>
+    <main class="dashboard-main">
+      <!-- Primary Create Project Card -->
+      <section class="studio-hero-card">
+        <div class="hero-badge-row">
+          <span class="status-chip">1080P 60FPS</span>
+          <span class="status-chip indigo">8 PRO FONTS</span>
+          <span class="status-chip gold">CHROMA KEY</span>
+        </div>
+        <h2>Start Editing Your Video</h2>
+        <p>Import videos or photos, stretch photo durations, add custom fonts, filters, music & export directly to Phone Gallery.</p>
+        <button type="button" id="btnNewProject" class="emerald-hero-btn">
+          <span class="plus-badge">＋</span>
+          <span>New Video Project</span>
+        </button>
+      </section>
+
+      <!-- Aspect Ratio Quick Selector -->
+      <section class="dash-section">
+        <div class="sec-title-row">
+          <h3>Select Canvas Ratio</h3>
+          <span id="dashSelectedRatioTag" class="sec-hint">9:16 Reels / Shorts</span>
+        </div>
+        <div class="ratio-selector-grid">
+          <button type="button" class="dash-ratio-card active" data-ratio="9:16">
+            <strong>9:16</strong>
+            <span>Shorts / Reels</span>
+          </button>
+          <button type="button" class="dash-ratio-card" data-ratio="16:9">
+            <strong>16:9</strong>
+            <span>YouTube</span>
+          </button>
+          <button type="button" class="dash-ratio-card" data-ratio="1:1">
+            <strong>1:1</strong>
+            <span>Square</span>
+          </button>
+          <button type="button" class="dash-ratio-card" data-ratio="4:5">
+            <strong>4:5</strong>
+            <span>Portrait</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- How to Use Banner -->
+      <button type="button" id="dashGuideBannerBtn" class="how-to-banner">
+        <div class="ht-left">
+          <span class="ht-icon">📘</span>
+          <div>
+            <strong>How to Use VeloCut Pro Editor</strong>
+            <span>Step-by-step guide: Stretch photos, drag text & save to gallery</span>
+          </div>
+        </div>
+        <span class="ht-arrow">›</span>
       </button>
 
-      <div class="vn-grid-3">
-        <button type="button" class="vn-tool-tile" data-preset-ratio="1:1" data-open-tool="filter">
-          <span class="vn-new-tag">New</span>
-          <div class="vn-tile-ico">🖼️</div>
-          <strong>Edit Photo</strong>
-        </button>
-        <button type="button" class="vn-tool-tile" data-preset-ratio="9:16" data-open-tool="overlay">
-          <span class="vn-new-tag">New</span>
-          <div class="vn-tile-ico">🪟</div>
-          <strong>Collage</strong>
-        </button>
-        <button type="button" class="vn-tool-tile" data-preset-ratio="9:16" data-open-tool="beatsync">
-          <span class="vn-new-tag">New</span>
-          <div class="vn-tile-ico">🪄</div>
-          <strong>AutoCut</strong>
-        </button>
-      </div>
-
-      <div class="vn-grid-5">
-        <button type="button" class="vn-mini-tile" data-preset-ratio="9:16" data-open-tool="beatsync">
-          <div class="vn-mini-box">⚡</div>
-          <span>BeatsClips</span>
-        </button>
-        <button type="button" class="vn-mini-tile" data-preset-ratio="9:16" data-open-tool="story">
-          <div class="vn-mini-box">📋</div>
-          <span>Story</span>
-        </button>
-        <button type="button" class="vn-mini-tile" data-preset-ratio="16:9" data-open-tool="saveframe">
-          <span class="vn-new-tag sm">New</span>
-          <div class="vn-mini-box">📸</div>
-          <span>Frame Capture</span>
-        </button>
-        <button type="button" class="vn-mini-tile" data-preset-ratio="16:9" data-open-tool="filter">
-          <div class="vn-mini-box">🎞️</div>
-          <span>Templates</span>
-        </button>
-        <button type="button" class="vn-mini-tile" data-preset-ratio="9:16" data-open-tool="story">
-          <div class="vn-mini-box">📜</div>
-          <span>Teleprompter</span>
-        </button>
-      </div>
-
-      <div class="vn-grid-5">
-        <button type="button" class="vn-mini-tile" data-preset-ratio="9:16" data-open-tool="overlay">
-          <div class="vn-mini-box">📑</div>
-          <span>Overlay</span>
-        </button>
-        <button type="button" class="vn-mini-tile" data-preset-ratio="16:9" data-open-tool="cutout">
-          <span class="vn-new-tag sm">New</span>
-          <div class="vn-mini-box">🟩</div>
-          <span>Chroma Key</span>
-        </button>
-      </div>
-
-      <div class="vn-native-card">
-        <div class="vn-native-top">
-          <span class="ad-badge">AD</span>
-          <span>Sponsored • Creator Studio</span>
+      <!-- Recent Saved Projects -->
+      <section class="dash-section flex-grow">
+        <div class="sec-title-row">
+          <h3>Recent Studio Projects</h3>
+          <span id="recentCountText" class="sec-hint">0 Projects</span>
         </div>
-        <div class="vn-native-body">
-          <div class="vn-native-ico">🎬</div>
-          <div class="vn-native-text">
-            <strong>Pro LUT Filters & 1080p 60FPS Export</strong>
-            <span>Unlock any PRO tool with 1 short rewarded ad.</span>
-          </div>
-          <button type="button" id="vnNativeTryBtn" class="vn-blue-sm-btn">Open</button>
+        <div id="recentProjectsList" class="recent-list">
+          <div class="empty-projects-box">No projects yet. Tap <strong>New Video Project</strong> above to begin.</div>
         </div>
-      </div>
+      </section>
+    </main>
+  </div>
 
-      <div class="vn-template-section">
-        <div class="vn-sec-head">
-          <h3>Instagram Reels <small>(9:16)</small></h3>
-          <button type="button" class="vn-link-btn" data-preset-ratio="9:16">Create ›</button>
+  <!-- ==================== SCREEN 2: MEDIA & BACKDROP PICKER ==================== -->
+  <div id="screenPicker" class="screen">
+    <header class="pro-topbar">
+      <button type="button" id="btnPickerBack" class="icon-circle-btn">←</button>
+      <h2>Select Videos & Photos</h2>
+      <button type="button" id="btnPickerProceed" class="emerald-sm-btn" disabled>Edit (0) →</button>
+    </header>
+
+    <main class="picker-main">
+      <!-- Phone Gallery Import Box -->
+      <button type="button" id="btnTriggerGallery" class="gallery-import-card">
+        <div class="gi-icon">📁</div>
+        <div class="gi-text">
+          <strong>Import from Phone Gallery</strong>
+          <span>Select one or multiple Videos & Photos</span>
         </div>
-        <div class="vn-template-cards">
-          <div class="vn-tpl-card t1" data-preset-ratio="9:16"><span>▶ Travel Vlog</span></div>
-          <div class="vn-tpl-card t2" data-preset-ratio="9:16"><span>▶ Beat Drop</span></div>
-          <div class="vn-tpl-card t3" data-preset-ratio="9:16"><span>▶ Aesthetic</span></div>
+        <span class="gi-plus">＋</span>
+      </button>
+      <input type="file" id="inpGalleryFiles" accept="video/*,image/*" multiple hidden />
+
+      <!-- Built-in Color & Gradient Backdrops -->
+      <div class="sec-title-row">
+        <h3>Built-in Studio Backdrops</h3>
+        <span class="sec-hint">Tap to add</span>
+      </div>
+      <div id="builtinBackdropsGrid" class="backdrops-grid"></div>
+
+      <!-- Selected Sequence Strip -->
+      <div class="selected-queue-box">
+        <div class="sec-title-row">
+          <h3>Selected Timeline Sequence</h3>
+          <button type="button" id="btnClearQueue" class="text-danger-btn">Clear All</button>
+        </div>
+        <div id="selectedQueueStrip" class="queue-strip">
+          <span class="queue-empty-msg">Your selected videos and photos will appear here in order.</span>
         </div>
       </div>
     </main>
-
-    <div class="admob-banner-dock">
-      <span class="ad-badge">AD</span>
-      <span>AdMob Adaptive Banner (320×50) • Active</span>
-    </div>
   </div>
 
-  <!-- ==================== SCREEN 2: VN FOOTAGE SELECTOR ==================== -->
-  <div id="vnPickerScreen" class="screen">
-    <header class="vn-picker-header">
-      <button type="button" id="vnPickerCloseBtn" class="vn-plain-btn">✕</button>
-      <span class="vn-picker-title">Select Footage</span>
-      <button type="button" id="vnPickerGalleryBtn" class="vn-blue-sm-btn">＋ Phone Gallery</button>
-      <input type="file" id="vnDeviceMediaInput" accept="video/*,image/*" multiple hidden />
-    </header>
-
-    <div class="vn-picker-mode-tabs">
-      <button type="button" class="vn-mode-tab active" data-mode="all"><span>🎞️</span>All ▾</button>
-      <button type="button" class="vn-mode-tab" data-mode="stocks"><span>⭐</span>Stocks</button>
-      <button type="button" class="vn-mode-tab" data-mode="subtitle"><span>𝐓=</span>Subtitle</button>
-      <input type="file" id="vnPickerSrtInput" accept=".srt,text/plain" hidden />
-    </div>
-
-    <div class="vn-picker-subtabs">
-      <button type="button" class="vn-subtab active" data-filter="all">All</button>
-      <button type="button" class="vn-subtab" data-filter="video">Video</button>
-      <button type="button" class="vn-subtab" data-filter="photo">Photo</button>
-    </div>
-
-    <div class="vn-picker-grid-scroll">
-      <div class="vn-gallery-banner-card" id="vnGalleryBannerTrigger">
-        <div class="gb-left">
-          <span class="gb-ico">📁</span>
-          <div>
-            <strong>Import Videos & Photos from Phone</strong>
-            <span>Tap here to select multiple clips from Gallery</span>
-          </div>
-        </div>
-        <span class="gb-arrow">＋</span>
-      </div>
-      <div id="vnMediaGrid" class="vn-footage-grid"></div>
-    </div>
-
-    <div class="vn-picker-bottom-bar">
-      <div class="vn-selected-row-top">
-        <span id="vnSelectedCountText">Selected footage: 0</span>
-        <button type="button" id="vnPickerNextBtn" class="vn-next-btn" disabled>Next</button>
-      </div>
-      <div id="vnSelectedStrip" class="vn-selected-thumbs"></div>
-    </div>
-
-    <div class="admob-banner-dock">
-      <span class="ad-badge">AD</span>
-      <span>AdMob Adaptive Banner • Active</span>
-    </div>
-  </div>
-
-  <!-- ==================== SCREEN 3: VN MULTI-TRACK STUDIO EDITOR ==================== -->
-  <div id="vnEditorScreen" class="screen">
-    <header class="vn-ed-topbar">
-      <div class="vn-ed-left">
-        <button type="button" id="vnEdBackBtn" class="vn-plain-btn">‹</button>
-        <button type="button" id="vnEdHelpBtn" class="vn-icon-circle sm">?</button>
-      </div>
-
-      <button type="button" id="vnRatioDropdownBtn" class="vn-ratio-pill">
-        <span>⊡</span> <strong id="vnCurrentRatioLabel">Original</strong> ▾
-      </button>
-
-      <div class="vn-ed-right">
-        <button type="button" id="vnEdSaveFrameTopBtn" class="vn-plain-btn" title="Save Frame to Gallery">📷</button>
-        <button type="button" id="vnEdExportOpenBtn" class="vn-export-blue-btn">↑</button>
+  <!-- ==================== SCREEN 3: PRO NLE STUDIO EDITOR ==================== -->
+  <div id="screenEditor" class="screen">
+    <!-- Top Bar -->
+    <header class="editor-header">
+      <button type="button" id="btnEdExit" class="ed-top-btn" title="Exit & Re-Lock">← Exit</button>
+      <button type="button" id="btnEdRatio" class="ed-ratio-badge">Ratio: <b id="lblEdRatio">9:16</b> ▾</button>
+      <div class="ed-top-right">
+        <button type="button" id="btnEdGuide" class="ed-top-btn" title="Help">?</button>
+        <button type="button" id="btnEdSaveFrame" class="ed-top-btn" title="Save Frame Photo">📷</button>
+        <button type="button" id="btnEdOpenExport" class="emerald-export-btn">Export ↑</button>
       </div>
     </header>
 
-    <section class="vn-preview-stage">
-      <div class="vn-canvas-container" id="vnCanvasContainer">
+    <!-- Center Touch-Interactive Video Canvas -->
+    <section class="editor-stage">
+      <div class="stage-status-strip">
+        <span id="lblWmBadge" class="mini-tag warn">Watermark: ON</span>
+        <span class="mini-tag info">👆 Drag Text / Photo • ✕ Delete • ⤢ Resize</span>
+        <button type="button" id="btnToggleGrid" class="mini-tag btn">⊞ Grid</button>
+      </div>
+
+      <div class="canvas-holder" id="canvasHolder">
         <canvas id="previewCanvas" width="720" height="1280"></canvas>
-        <div id="vnGridLines" class="vn-safe-grid hidden"></div>
-        <button type="button" id="vnGridToggleBtn" class="vn-canvas-expand-btn" title="Toggle Grid">⛶</button>
+        <div id="gridOverlay" class="grid-lines hidden"></div>
       </div>
     </section>
 
-    <div class="vn-transport-strip">
-      <div class="vn-timecode-box">
-        <strong id="vnCurTime">0.00</strong> / <span id="vnTotTime">0.00</span>
+    <!-- Playback & Quick Action Bar -->
+    <div class="transport-strip">
+      <span id="lblTimeNow" class="mono-tc">00:00.0</span>
+      <div class="transport-center">
+        <button type="button" id="btnPrevClip" class="tc-btn" title="Previous Clip">⏮</button>
+        <button type="button" id="btnPlayPause" class="tc-play-btn" title="Play / Pause">▶</button>
+        <button type="button" id="btnNextClip" class="tc-btn" title="Next Clip">⏭</button>
       </div>
-      <div class="vn-play-controls">
-        <button type="button" id="vnPrevClipBtn" class="vn-tr-btn">⏮</button>
-        <button type="button" id="vnPlayPauseBtn" class="vn-tr-play-btn">▶</button>
-        <button type="button" id="vnNextClipBtn" class="vn-tr-btn">⏭</button>
-      </div>
-      <div class="vn-history-controls">
-        <button type="button" id="vnUndoBtn" class="vn-tr-btn">↩</button>
-        <button type="button" id="vnRedoBtn" class="vn-tr-btn">↪</button>
+      <div class="transport-right">
+        <button type="button" id="btnUndo" class="tc-btn" title="Undo">↩</button>
+        <button type="button" id="btnSmartDelete" class="tc-del-btn" title="Delete Selected Item">🗑 Delete</button>
       </div>
     </div>
 
-    <!-- VN Multi-Track Timeline -->
-    <section class="vn-timeline-workspace">
-      <div class="vn-playhead-line"></div>
-      <div class="vn-time-ruler">
-        <input type="range" id="vnTimelineScrubber" class="vn-scrubber-input" min="0" max="100" step="0.1" value="0" />
+    <!-- Multi-Track Timeline with Photo Stretch Controls -->
+    <section class="timeline-area">
+      <input type="range" id="rngTimelineScrub" class="timeline-scrubber" min="0" max="100" step="0.1" value="0" />
+
+      <!-- Active Clip Stretch / Duration Quick Bar -->
+      <div class="clip-stretch-bar">
+        <span id="lblActiveClipInfo" class="stretch-info">Clip 1 (4.0s)</span>
+        <div class="stretch-btns">
+          <button type="button" id="btnShortenClip" class="stretch-pill">◀ -1s Shorten</button>
+          <button type="button" id="btnStretchClip" class="stretch-pill">Stretch +1s ▶</button>
+          <button type="button" id="btnAddMoreMedia" class="stretch-pill add">＋ Media</button>
+        </div>
       </div>
 
-      <div class="vn-tracks-list">
-        <!-- Track 1: Music (Opens Insert: Music / Sound Fx / Record) -->
-        <div class="vn-track-row">
-          <button type="button" id="vnTrackMusicBtn" class="vn-track-icon-btn">🎵+</button>
-          <div id="vnTrackMusicBar" class="vn-track-lane">Tap to add music</div>
-        </div>
-        <!-- Track 2: Subtitle (Opens Insert: Text / SRT Files) -->
-        <div class="vn-track-row">
-          <button type="button" id="vnTrackTextBtn" class="vn-track-icon-btn">𝐓+</button>
-          <div id="vnTrackTextBar" class="vn-track-lane">Tap to add subtitle</div>
-        </div>
-        <!-- Track 3: Sticker / Overlay (Opens Insert: Photos / Elements / Text) -->
-        <div class="vn-track-row">
-          <button type="button" id="vnTrackPipBtn" class="vn-track-icon-btn">🖼+</button>
-          <div id="vnTrackPipBar" class="vn-track-lane">Tap to add sticker / Overlay</div>
-        </div>
-        <!-- Track 4: Main Video Clips + Cover + Waveform -->
-        <div class="vn-track-row main-video-row">
-          <button type="button" id="vnCoverBtn" class="vn-cover-box">
-            <span>✎</span>
-            <small>Cover</small>
-          </button>
-          <div id="vnMainClipsStrip" class="vn-main-clips-strip"></div>
-          <button type="button" id="vnAddMoreClipsBtn" class="vn-add-clip-plus">＋</button>
-        </div>
-        <!-- Track 5: Mute Original Audio -->
-        <div class="vn-track-row mute-row">
-          <button type="button" id="vnMuteOrigBtn" class="vn-track-icon-btn">🔊</button>
-          <div id="vnMuteStatusLane" class="vn-track-lane sm">Original Audio: ON (Tap speaker to mute)</div>
-        </div>
+      <!-- Clips Strip -->
+      <div id="timelineClipsList" class="clips-track-row"></div>
+
+      <!-- Layers & Audio Summary Strip -->
+      <div class="layers-summary-row">
+        <button type="button" id="stripAudioBtn" class="layer-pill">🎵 <span id="lblAudioTrack">Add Music / Voice</span></button>
+        <button type="button" id="stripTextBtn" class="layer-pill">𝐓 <span id="lblTextTrack">0 Texts</span></button>
+        <button type="button" id="stripOverlayBtn" class="layer-pill">🖼 <span id="lblOverlayTrack">0 Overlays</span></button>
       </div>
     </section>
 
-    <!-- VN Scrollable Bottom Tool Dock -->
-    <nav id="vnBottomToolDock" class="vn-bottom-tool-dock">
-      <button type="button" class="vn-dock-tool" data-tool="filter"><span>🎨</span>Filter</button>
-      <button type="button" class="vn-dock-tool" data-tool="trim"><span>↔️</span>Trim</button>
-      <button type="button" class="vn-dock-tool" data-tool="fx"><span>⭐</span>FX</button>
-      <button type="button" class="vn-dock-tool" data-tool="split"><span>✂️</span>Split</button>
-      <button type="button" class="vn-dock-tool" data-tool="delete"><span>🗑️</span>Delete</button>
-      <button type="button" class="vn-dock-tool" data-tool="cutout"><span>🟩</span>Cutout</button>
-      <button type="button" class="vn-dock-tool" data-tool="quality"><span>🎞️</span>Quality</button>
-      <button type="button" class="vn-dock-tool" data-tool="speed"><span>⏱️</span>Speed</button>
-      <button type="button" class="vn-dock-tool" data-tool="volume"><span>🔊</span>Volume</button>
-      <button type="button" class="vn-dock-tool" data-tool="fade"><span>📊</span>Fade</button>
-      <button type="button" class="vn-dock-tool" data-tool="crop"><span>📐</span>Crop</button>
-      <button type="button" class="vn-dock-tool" data-tool="rotate"><span>🔄</span>Rotate</button>
-      <button type="button" class="vn-dock-tool" data-tool="position"><span>✥</span>Position</button>
-      <button type="button" class="vn-dock-tool" data-tool="size"><span>⤢</span>Size</button>
-      <button type="button" class="vn-dock-tool" data-tool="mirror"><span>🪞</span>Mirror</button>
-      <button type="button" class="vn-dock-tool" data-tool="flip"><span>⇅</span>Flip</button>
-      <button type="button" class="vn-dock-tool" data-tool="fill"><span>🖼️</span>Fill</button>
-      <button type="button" class="vn-dock-tool" data-tool="bg"><span>▨</span>BG</button>
-      <button type="button" class="vn-dock-tool" data-tool="border"><span>⬜</span>Border</button>
-      <button type="button" class="vn-dock-tool" data-tool="blur"><span>💧</span>Blur</button>
-      <button type="button" class="vn-dock-tool" data-tool="opacity"><span>🌗</span>Opacity</button>
-      <button type="button" class="vn-dock-tool" data-tool="zoom"><span>🔍</span>Zoom</button>
-      <button type="button" class="vn-dock-tool" data-tool="extract"><span>🎵</span>Extract</button>
-      <button type="button" class="vn-dock-tool" data-tool="denoise"><span>🎙️</span>Denoise</button>
-      <button type="button" class="vn-dock-tool" data-tool="voice"><span>🗣️</span>Voice FX</button>
-      <button type="button" class="vn-dock-tool" data-tool="captions"><span>💬</span>Captions</button>
-      <button type="button" class="vn-dock-tool" data-tool="mosaic"><span>🏁</span>Mosaic</button>
-      <button type="button" class="vn-dock-tool" data-tool="magnifier"><span>🔎</span>Magnifier</button>
-      <button type="button" class="vn-dock-tool" data-tool="mask"><span>⭕</span>Mask</button>
-      <button type="button" class="vn-dock-tool" data-tool="story"><span>📜</span>Story</button>
-      <button type="button" class="vn-dock-tool" data-tool="reverse"><span>⏪</span>Reverse</button>
-      <button type="button" class="vn-dock-tool" data-tool="freeze"><span>❄️</span>Freeze</button>
-      <button type="button" class="vn-dock-tool" data-tool="saveframe"><span>📸</span>Save Frame</button>
-      <button type="button" class="vn-dock-tool" data-tool="overlay"><span>📑</span>Overlay</button>
+    <!-- Bottom Scrollable Tool Bar (100% Working Tools) -->
+    <nav id="editorToolDock" class="pro-tool-dock">
+      <button type="button" class="dock-btn" data-tool="duration"><span>↔️</span>Duration/Trim</button>
+      <button type="button" class="dock-btn" data-tool="split"><span>✂️</span>Split</button>
+      <button type="button" class="dock-btn" data-tool="delete"><span>🗑️</span>Delete</button>
+      <button type="button" class="dock-btn" data-tool="text"><span>🔤</span>Text & Fonts</button>
+      <button type="button" class="dock-btn" data-tool="watermark"><span>🚫</span>Watermark</button>
+      <button type="button" class="dock-btn" data-tool="overlay"><span>🖼️</span>Overlay/PiP</button>
+      <button type="button" class="dock-btn" data-tool="chroma"><span>🟩</span>Chroma Key</button>
+      <button type="button" class="dock-btn" data-tool="filters"><span>🎨</span>Filters</button>
+      <button type="button" class="dock-btn" data-tool="fx"><span>✨</span>FX & Trans</button>
+      <button type="button" class="dock-btn" data-tool="audio"><span>🎵</span>Music/Voice</button>
+      <button type="button" class="dock-btn" data-tool="speed"><span>⏱️</span>Speed</button>
+      <button type="button" class="dock-btn" data-tool="transform"><span>🔄</span>Rotate/BG</button>
     </nav>
 
-    <!-- VN CONTEXTUAL TOOL DRAWER -->
-    <div id="vnToolDrawer" class="vn-tool-drawer hidden">
-      <div class="vn-drawer-head">
-        <h4 id="vnDrawerTitle">Video Settings</h4>
-        <button type="button" id="vnDrawerDoneBtn" class="vn-drawer-check">✓</button>
+    <!-- Contextual Tool Drawer -->
+    <div id="toolDrawer" class="pro-drawer hidden">
+      <div class="drawer-top">
+        <h4 id="drawerTitle">Tool Settings</h4>
+        <button type="button" id="btnCloseDrawer" class="drawer-done-btn">Done ✓</button>
       </div>
-      <div id="vnDrawerContent" class="vn-drawer-content"></div>
-    </div>
-
-    <!-- VN INSERT POPUP 1: MUSIC / SOUND FX / RECORD -->
-    <div id="vnInsertMusicModal" class="vn-insert-sheet hidden">
-      <h4 class="vn-insert-title">Insert</h4>
-      <div class="vn-insert-cards-row three">
-        <button type="button" id="insMusicBtn" class="vn-ins-card purple">
-          <span class="ins-ico">🎵</span>
-          <strong>Music</strong>
-        </button>
-        <button type="button" id="insSfxBtn" class="vn-ins-card plum">
-          <span class="ins-ico">📊</span>
-          <strong>Sound Fx</strong>
-        </button>
-        <button type="button" id="insRecordBtn" class="vn-ins-card crimson">
-          <span class="ins-ico">🎙️</span>
-          <strong>Record</strong>
-        </button>
-      </div>
-      <button type="button" class="vn-insert-close-x" data-close-insert="vnInsertMusicModal">✕</button>
-    </div>
-
-    <!-- VN INSERT POPUP 2: TEXT / SRT FILES -->
-    <div id="vnInsertTextModal" class="vn-insert-sheet hidden">
-      <h4 class="vn-insert-title">Insert</h4>
-      <div class="vn-insert-cards-row two">
-        <button type="button" id="insTextBtn" class="vn-ins-card teal">
-          <span class="ins-ico">𝐓</span>
-          <strong>Text</strong>
-        </button>
-        <button type="button" id="insSrtBtn" class="vn-ins-card amber">
-          <span class="ins-ico">📄</span>
-          <strong>SRT Files</strong>
-        </button>
-      </div>
-      <button type="button" class="vn-insert-close-x" data-close-insert="vnInsertTextModal">✕</button>
-    </div>
-
-    <!-- VN INSERT POPUP 3: PHOTOS / ELEMENTS / TEXT -->
-    <div id="vnInsertOverlayModal" class="vn-insert-sheet hidden">
-      <h4 class="vn-insert-title">Insert</h4>
-      <div class="vn-insert-cards-row three">
-        <button type="button" id="insPhotosBtn" class="vn-ins-card royal">
-          <span class="ins-ico">🖼️</span>
-          <strong>Photos</strong>
-        </button>
-        <button type="button" id="insElementsBtn" class="vn-ins-card cobalt">
-          <span class="ins-ico">💠</span>
-          <strong>Elements</strong>
-        </button>
-        <button type="button" id="insOverlayTextBtn" class="vn-ins-card teal">
-          <span class="ins-ico">𝐓</span>
-          <strong>Text</strong>
-        </button>
-      </div>
-      <button type="button" class="vn-insert-close-x" data-close-insert="vnInsertOverlayModal">✕</button>
-    </div>
-
-    <div class="admob-banner-dock compact">
-      <span class="ad-badge">AD</span>
-      <span>AdMob Adaptive Banner • Active</span>
+      <div id="drawerBody" class="drawer-body"></div>
     </div>
   </div>
 
-  <!-- ==================== SCREEN 4: VN EXPORT SETTING SCREEN ==================== -->
-  <div id="vnExportScreen" class="screen">
-    <header class="vn-picker-header">
-      <button type="button" id="vnExportCloseBtn" class="vn-plain-btn">✕</button>
-      <span class="vn-picker-title">Export</span>
-      <span class="vn-gallery-badge">Gallery Save</span>
+  <!-- ==================== SCREEN 4: EXPORT TO GALLERY ==================== -->
+  <div id="screenExport" class="screen">
+    <header class="pro-topbar">
+      <button type="button" id="btnExportBack" class="icon-circle-btn">✕</button>
+      <h2>Export Video</h2>
+      <span class="gallery-ready-tag">Gallery Save</span>
     </header>
 
-    <main class="vn-export-body">
-      <!-- Live Thumbnail Preview -->
-      <div class="vn-exp-thumb-wrap">
-        <img id="vnExpPreviewImg" alt="Video Preview" />
+    <main class="export-main">
+      <div class="exp-preview-card">
+        <img id="imgExportThumb" alt="Preview" />
+        <div class="exp-meta">
+          <h3 id="lblExpSummary">720p HD • 30 FPS</h3>
+          <p>Saves directly to Phone Gallery (Movies/VeloCut Pro Editor)</p>
+        </div>
       </div>
 
-      <!-- Export Setting + Auto / Manual Toggle -->
-      <div class="vn-exp-mode-header">
+      <!-- Resolution -->
+      <div class="exp-control-block">
+        <label>Video Resolution</label>
+        <div class="seg-grid-3" id="expResGroup">
+          <button type="button" class="seg-btn" data-res="480">480p SD</button>
+          <button type="button" class="seg-btn active" data-res="720">720p HD (Free)</button>
+          <button type="button" class="seg-btn" data-res="1080">1080p FHD 👑</button>
+        </div>
+      </div>
+
+      <!-- Frame Rate -->
+      <div class="exp-control-block">
+        <label>Frame Rate (FPS)</label>
+        <div class="seg-grid-3" id="expFpsGroup">
+          <button type="button" class="seg-btn" data-fps="24">24 FPS</button>
+          <button type="button" class="seg-btn active" data-fps="30">30 FPS (Free)</button>
+          <button type="button" class="seg-btn" data-fps="60">60 FPS 👑</button>
+        </div>
+      </div>
+
+      <!-- Bitrate Slider -->
+      <div class="exp-control-block">
+        <div class="sec-title-row">
+          <label>Video Quality Bitrate</label>
+          <strong id="lblExpBitrate">8.0 Mbps</strong>
+        </div>
+        <input type="range" id="rngExpBitrate" class="pro-slider" min="2" max="20" step="0.5" value="8" />
+      </div>
+
+      <!-- Watermark Removal Gate -->
+      <div class="exp-wm-card">
         <div>
-          <h3>Export Setting</h3>
-          <p id="vnExpSummarySub" class="vn-exp-sub">720p / 30fps</p>
+          <strong id="lblExpWmStatus">Watermark: VeloCut Pro Editor (ON)</strong>
+          <span>Watch a short ad to remove watermark for this export</span>
         </div>
-        <div class="vn-auto-manual-pill">
-          <button type="button" id="vnExpAutoBtn" class="am-btn">Auto</button>
-          <button type="button" id="vnExpManualBtn" class="am-btn active">Manual</button>
-        </div>
+        <button type="button" id="btnExpRemoveWm" class="gold-pill-btn">Remove (Watch Ad)</button>
       </div>
 
-      <!-- Resolution Slider (480p, 540p, 720p, 1080p) -->
-      <div class="vn-slider-block">
-        <label>Resolution</label>
-        <input type="range" id="vnExpResSlider" class="vn-blue-slider" min="0" max="3" step="1" value="2" />
-        <div class="vn-tick-labels four">
-          <span>480p</span>
-          <span>540p</span>
-          <span>720p</span>
-          <span>1080p 👑</span>
-        </div>
+      <p id="lblExpFileSize" class="est-size-note">Estimated File Size: ~5.2 MB • Locks reset after export</p>
+
+      <div id="expProgressBox" class="exp-progress-box hidden">
+        <div class="prog-bar-track"><div id="expProgressFill" class="prog-bar-fill"></div></div>
+        <p id="lblExpProgress">Rendering & Saving to Gallery: 0%</p>
       </div>
 
-      <!-- FPS Slider (24, 25, 30, 50, 60) -->
-      <div class="vn-slider-block">
-        <label>FPS</label>
-        <input type="range" id="vnExpFpsSlider" class="vn-blue-slider" min="0" max="4" step="1" value="2" />
-        <div class="vn-tick-labels five">
-          <span>24</span>
-          <span>25</span>
-          <span>30</span>
-          <span>50 👑</span>
-          <span>60 👑</span>
-        </div>
-      </div>
-
-      <!-- Average Bitrate (Mbps) Slider -->
-      <div class="vn-slider-block">
-        <div class="vn-bitrate-head">
-          <label>Average Bitrate (Mbps)</label>
-          <span id="vnExpBitratePill" class="vn-bitrate-badge">13.0</span>
-        </div>
-        <input type="range" id="vnExpBitrateSlider" class="vn-blue-slider" min="1" max="50" step="0.5" value="13" />
-        <div class="vn-tick-labels two">
-          <span>1.0 Mbps</span>
-          <span>50 Mbps</span>
-        </div>
-      </div>
-
-      <!-- Watermark Removal Option -->
-      <div class="vn-exp-wm-box">
-        <span id="vnExpWmLabel">Watermark: ON (Free)</span>
-        <button type="button" id="vnExpUnlockWmBtn" class="vn-gold-btn">🚫 Remove via Ad 👑</button>
-      </div>
-
-      <!-- Estimated File Size -->
-      <p id="vnExpSizeText" class="vn-est-size">Estimated File Size &nbsp;<strong>4.88 MB</strong></p>
-
-      <!-- Progress Bar -->
-      <div id="vnExpProgressArea" class="vn-exp-progress hidden">
-        <div class="vn-prog-track"><div id="vnExpProgBar" class="vn-prog-fill"></div></div>
-        <p id="vnExpProgText">Rendering & Saving to Phone Gallery: 0%</p>
-      </div>
-
-      <!-- Bottom Blue Export Button -->
-      <button type="button" id="vnStartExportBtn" class="vn-export-submit-btn">Export</button>
+      <button type="button" id="btnStartExport" class="emerald-hero-btn full">
+        <span>⬇</span> Export & Save to Gallery
+      </button>
     </main>
+  </div>
 
-    <div class="admob-banner-dock">
-      <span class="ad-badge">AD</span>
-      <span>AdMob Adaptive Banner • Active</span>
+  <!-- ==================== MODAL: STEP-BY-STEP USER GUIDE ==================== -->
+  <div id="modalUserGuide" class="modal-backdrop hidden">
+    <div class="modal-card guide-modal">
+      <div class="drawer-top">
+        <h3>📘 How to Use VeloCut Pro Editor</h3>
+        <button type="button" id="btnCloseGuide" class="icon-circle-btn sm">✕</button>
+      </div>
+      <div class="guide-steps-list">
+        <div class="g-step">
+          <span class="g-num">1</span>
+          <div><strong>Create & Pick Media:</strong> Tap <b>New Video Project</b>, select your Aspect Ratio (9:16 or 16:9), and choose videos or photos from your Phone Gallery.</div>
+        </div>
+        <div class="g-step">
+          <span class="g-num">2</span>
+          <div><strong>Stretch or Shorten Photos:</strong> Select any photo on the timeline and tap <b>Stretch +1s ▶</b> or <b>◀ -1s Shorten</b> (or use <b>Duration/Trim</b>) to adjust how long it stays on screen.</div>
+        </div>
+        <div class="g-step">
+          <span class="g-num">3</span>
+          <div><strong>Add Text, Fonts & Overlays:</strong> Tap <b>Text & Fonts</b> to type titles and pick custom fonts. Tap <b>Overlay/PiP</b> to add photos or stickers on top of your video.</div>
+        </div>
+        <div class="g-step">
+          <span class="g-num">4</span>
+          <div><strong>Drag, Resize & Delete on Screen:</strong> Touch any Text, Sticker, or Photo on the video preview and drag with your finger to move it. Drag the corner <b>⤢</b> handle to resize, or tap <b>✕</b> / <b>Delete</b> to remove it.</div>
+        </div>
+        <div class="g-step">
+          <span class="g-num">5</span>
+          <div><strong>Unlock Watermark & PRO Tools:</strong> Tap <b>Watermark</b>, PRO Fonts, Filters, or 1080p Export and watch a short video ad to unlock them for your current edit.</div>
+        </div>
+        <div class="g-step">
+          <span class="g-num">6</span>
+          <div><strong>Save to Gallery:</strong> Tap <b>Export ↑</b> at the top-right to render and save the final video directly to your Phone Gallery.</div>
+        </div>
+      </div>
+      <button type="button" id="btnGuideGotIt" class="emerald-hero-btn full">Got It, Start Editing!</button>
     </div>
   </div>
 
-  <!-- Hidden File Pickers & Media Elements -->
-  <input type="file" id="vnBgmFileInput" accept="audio/*" hidden />
-  <input type="file" id="vnPipFileInput" accept="video/*,image/*" hidden />
-  <input type="file" id="vnEditorSrtInput" accept=".srt,text/plain" hidden />
+  <!-- ==================== MODAL: ONLINE & ADS GATE ==================== -->
+  <div id="modalOfflineGate" class="modal-backdrop hidden">
+    <div class="modal-card center">
+      <div class="modal-big-ico">📡</div>
+      <h3>Internet Connection Required</h3>
+      <p>VeloCut Pro Editor is supported by ads. Please turn on Mobile Data or Wi-Fi to continue editing and unlocking features.</p>
+      <button type="button" id="btnRetryNet" class="emerald-hero-btn full">Check Connection & Retry</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMOB AD SIMULATION ==================== -->
+  <div id="modalAdPreview" class="modal-backdrop hidden">
+    <div class="modal-card center">
+      <div class="ad-top-strip">
+        <span id="lblAdBadge" class="ad-pill">REWARDED AD</span>
+        <span id="lblAdCountdown" class="mono-tc gold">5s</span>
+      </div>
+      <div class="modal-big-ico">💎</div>
+      <h3 id="lblAdTitle">Sponsor Video</h3>
+      <p id="lblAdDesc">Watch this short ad to unlock this feature for your current edit.</p>
+      <button type="button" id="btnAdClaim" class="emerald-hero-btn full" disabled>Please wait (5s)...</button>
+    </div>
+  </div>
+
+  <!-- Hidden Media & File Pickers -->
+  <input type="file" id="inpMusicFile" accept="audio/*" hidden />
+  <input type="file" id="inpPipFile" accept="video/*,image/*" hidden />
+  <input type="file" id="inpSrtFile" accept=".srt,text/plain" hidden />
   <video id="masterVideoEl" playsinline crossorigin="anonymous" hidden></video>
   <video id="pipVideoEl" playsinline loop muted crossorigin="anonymous" hidden></video>
   <audio id="bgmAudioEl" crossorigin="anonymous" hidden></audio>
 
-  <!-- Offline & AdModals -->
-  <div id="offlineGateModal" class="modal-overlay hidden">
-    <div class="modal-box">
-      <div class="modal-emoji">📡</div>
-      <h3>Internet & Ads Required</h3>
-      <p>Please enable Mobile Data or Wi-Fi to use VeloCut Studio and unlock tools.</p>
-      <button type="button" id="vnRetryOnlineBtn" class="vn-export-submit-btn">Retry Connection</button>
-    </div>
-  </div>
-
-  <div id="adSimModal" class="modal-overlay hidden">
-    <div class="modal-box">
-      <div class="ad-modal-head">
-        <span id="adModalBadge" class="ad-badge">REWARDED AD</span>
-        <span id="adModalTimer" class="mono-timer">5s</span>
-      </div>
-      <div class="modal-emoji">💎</div>
-      <h3 id="adModalTitle">Sponsor Video</h3>
-      <p id="adModalDesc">Watch this short ad to unlock this feature for your current project.</p>
-      <button type="button" id="adModalConfirmBtn" class="vn-export-submit-btn" disabled>Please wait (5s)...</button>
-    </div>
-  </div>
-
   <script src="app.js"></script>
 </body>
-</html>
+  </html>
