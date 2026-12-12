@@ -1,9 +1,9 @@
 {
-  "name": "VeloCut Pro — Studio Video Editor",
+  "name": "VeloCut Pro Editor",
   "short_name": "VeloCut Pro",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#07080C",
-  "theme_color": "#07080C",
+  "background_color": "#0A0D12",
+  "theme_color": "#0A0D12",
   "orientation": "portrait"
 }
