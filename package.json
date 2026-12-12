@@ -1,7 +1,7 @@
 {
-  "name": "velocut-studio",
-  "version": "5.0.0",
-  "description": "Clean Step-by-Step Video Editor with AdMob",
+  "name": "velocut-pro-editor",
+  "version": "6.0.0",
+  "description": "VeloCut Pro Editor - Offline Mobile Video Studio",
   "dependencies": {
     "@capacitor/core": "^6.1.0",
     "@capacitor/android": "^6.1.0",
