@@ -1,6 +1,6 @@
 {
-  "appId": "com.devansh.velocutpro",
-  "appName": "VeloCut Pro Editor",
+  "appId": "com.devansh.mobilecutpro",
+  "appName": "Mobile Cut Pro",
   "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
