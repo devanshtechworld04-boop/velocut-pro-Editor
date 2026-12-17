@@ -1,7 +1,7 @@
 {
-  "name": "velocut-pro-editor",
-  "version": "6.0.0",
-  "description": "VeloCut Pro Editor - Offline Mobile Video Studio",
+  "name": "mobile-cut-pro",
+  "version": "1.0.0",
+  "description": "Mobile Cut Pro - Offline Video Editor with Full AdMob Suite & Gallery Manager",
   "dependencies": {
     "@capacitor/core": "^6.1.0",
     "@capacitor/android": "^6.1.0",
